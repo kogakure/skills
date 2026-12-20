@@ -3,7 +3,7 @@ name: obsidian-connect-notes
 description: >
   Vernetzt den Obsidian-Zettelkasten: wählt N zufällige, noch unbearbeitete Notizen
   (Standard 10, bevorzugt Notizen ohne Tags/Verweise), ergänzt breite Kategorie-Tags
-  aus einer Kategorien-Registry (`99 Meta/Kategorien.md`) und Querverweise in
+  aus einer Kategorien-Registry (`Meta/Tag Registry.md`) und Querverweise in
   `related:`, pflegt die Maps of Content (Tag `MOC` in `Notes/`) und strukturiert
   `00 - Index.md`. Trigger on "vernetze 10 Notizen", "verknüpfe Notizen",
   "kategorisiere Notizen", "Tags ergänzen", "Kategorien-Registry aktualisieren",
@@ -23,7 +23,7 @@ allowed-tools: Bash(python3*), Bash(qmd*), Bash(prettier*), Bash(obsidian tags*)
 
 Chips away at the vault's connective tissue a few notes per run: broad category tags,
 cross-links in `related:`, curated Maps of Content, and a structured `00 - Index.md`. A
-machine-readable, human-vetoable **category registry** at `99 Meta/Kategorien.md` keeps every
+machine-readable, human-vetoable **category registry** at `Meta/Tag Registry.md` keeps every
 run cheap — no run ever has to re-derive topic clusters from the whole vault.
 
 Run this skill from the vault root (the Obsidian Zettelkasten vault directory). All paths below
@@ -88,10 +88,10 @@ trigger a large model download mid-command.
 
 ## Die Kategorien-Registry
 
-Read `references/kategorien-registry.md` before touching `99 Meta/Kategorien.md` — it has the
+Read `references/kategorien-registry.md` before touching `Meta/Tag Registry.md` — it has the
 full column semantics, the bootstrap snippet, and the promotion rules.
 
-If `99 Meta/Kategorien.md` does not exist yet: **bootstrap it once**, from the 28 existing
+If `Meta/Tag Registry.md` does not exist yet: **bootstrap it once**, from the 28 existing
 `00 - Index.md` entries plus a cheap frontmatter tag tally (no note bodies read). Never
 re-bootstrap if the file already exists — that would silently discard human decisions
 (`abgelehnt` candidates, renamed categories). There is deliberately no `--rebootstrap` flag; to
@@ -99,14 +99,14 @@ redo it, the user deletes the file themselves.
 
 Every run (any mode) refreshes the registry's derived counts and appends newly observed tags to
 `## Kandidaten`, per the promotion rules in the reference file, then
-`prettier --write "99 Meta/Kategorien.md"`.
+`prettier --write "Meta/Tag Registry.md"`.
 
 ## Batch selection (`--mode notes` and `--mode all`)
 
 Read `references/kandidaten-auswahl.md` for the exact selector, the full exclusion list with
 reasons, and the idempotence argument. Summary: the pool is every note under the scope's folders
 minus anything tagged `🔒`, `❓`, `🤖`, `🔗`, `MOC`, or `Übersicht`, minus `type: Daily
-Note`/`Quote`/`Outline`, minus unparseable frontmatter, minus `pages/`, `06 Daily/`, `99 Meta/`,
+Note`/`Quote`/`Outline`, minus unparseable frontmatter, minus `pages/`, `06 Daily/`, `Meta/`, `Templates/`,
 notes tagged `archived`, and (unless `--include-quotes`) the quotes in `References/`.
 
 `🔗` is the processed marker — a note that gets it is permanently out of the pool. This is what
@@ -145,7 +145,7 @@ still the old single `zettelkasten` collection — tell the user and fall back t
 ### 4. Filter candidates
 
 Drop, in order: the note itself · anything already in its `related:` · anything under
-`06 Daily/`, `99 Meta/`, or `pages/` · anything tagged `🔒` · any title that is a duplicated
+`06 Daily/`, `Meta/`, `Templates/`, or `pages/` · anything tagged `🔒` · any title that is a duplicated
 basename (list in `references/kandidaten-auswahl.md` — resolution is undefined for these). Keep
 at most 8.
 

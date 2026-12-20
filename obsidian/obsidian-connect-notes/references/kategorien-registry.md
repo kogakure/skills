@@ -1,6 +1,6 @@
 # Die Kategorien-Registry
 
-Path: `99 Meta/Kategorien.md`. This is the single artifact that keeps every run of this skill
+Path: `Meta/Tag Registry.md`. This is the single artifact that keeps every run of this skill
 O(1) in vault size instead of O(vault size) — no run ever re-derives topic clusters by reading
 thousands of notes. It is also the **veto channel**: a human opens it in Obsidian, renames a
 category, edits its `Tag`, or sets a candidate's `Status` to `abgelehnt`, and every future run
@@ -97,7 +97,7 @@ promoted).
 
 ## Bootstrap (once, only if the file does not exist yet)
 
-**Guard: if `99 Meta/Kategorien.md` already exists, never run this again.** There is no
+**Guard: if `Meta/Tag Registry.md` already exists, never run this again.** There is no
 `--rebootstrap` flag on purpose — a flag that can silently wipe a human's `abgelehnt` decisions
 and renamed categories has no business existing. To redo the bootstrap the user deletes the file
 themselves, on purpose.
@@ -187,5 +187,5 @@ Strictly monotone — nothing is ever deleted, reordered, or demoted:
    `--mode moc`).
 5. Any value a human has written into `Kategorie`, `Tag`, `Aliase`, `Absorbiert`, or `Domäne` is
    never overwritten by this update — only `Notizen` and `Stand` are agent-maintained columns.
-6. Finish with `prettier --write "99 Meta/Kategorien.md"` so the generated tables produce clean,
+6. Finish with `prettier --write "Meta/Tag Registry.md"` so the generated tables produce clean,
    one-line diffs.

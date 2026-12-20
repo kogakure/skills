@@ -3,7 +3,7 @@
 Target for `Notes/00 - Index.md`: two levels — fixed `##` domain headings, a flat
 alphabetical `- [[MOC]]` bullet list under each. Only MOCs with a row in the registry's
 `## Kategorien` table are eligible for a place in the Index; the long tail of every other MOC
-stays reachable through the existing `99 Meta/bases/Maps of Content.base` view. A hundred-plus
+stays reachable through the existing `Templates/Bases/Maps of Content.base` view. A hundred-plus
 entry index is a worse navigation page than an 80-entry one — the Index is a curated hub, not a
 complete directory.
 

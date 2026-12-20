@@ -4,7 +4,7 @@
     {
       "id": 1,
       "prompt": "Vernetze 10 Notizen.",
-      "expected_output": "Checks vault-root preconditions, bootstraps 99 Meta/Kategorien.md if it doesn't exist yet (no LLM read of note bodies), selects 10 eligible notes from the default wide scope preferring gap notes (no tags/no related) first, for each note reads it, finds neighbours via qmd search/vsearch, adds only tags that already exist in the registry's Tag column plus 🔗, adds up to 3 verified related: links respecting the anti-hub cap, edits frontmatter only via the fence-split mutator (never obsidian property:set, never rewriting the body), runs prettier --write on each touched note, bumps updated, writes a run journal under 99 Meta/references/, runs qmd update, and reports in German with obsidian unresolved unchanged.",
+      "expected_output": "Checks vault-root preconditions, bootstraps Meta/Tag Registry.md if it doesn't exist yet (no LLM read of note bodies), selects 10 eligible notes from the default wide scope preferring gap notes (no tags/no related) first, for each note reads it, finds neighbours via qmd search/vsearch, adds only tags that already exist in the registry's Tag column plus 🔗, adds up to 3 verified related: links respecting the anti-hub cap, edits frontmatter only via the fence-split mutator (never obsidian property:set, never rewriting the body), runs prettier --write on each touched note, bumps updated, writes a run journal under Meta/references/, runs qmd update, and reports in German with obsidian unresolved unchanged.",
       "files": []
     },
     {
@@ -40,13 +40,13 @@
     {
       "id": 7,
       "prompt": "Warum hat diese Notiz jetzt den Tag 'Ökonomie' obwohl sie das Thema nur am Rand erwähnt?",
-      "expected_output": "Explains the tag came from the closed vocabulary in 99 Meta/Kategorien.md's Tag column, chosen because it was the best existing fit; clarifies the skill never invents a new tag on a note directly, and if the fit was too loose, that's feedback the skill would want reflected by editing the registry (e.g. narrowing the candidate or marking a synonym as abgelehnt) rather than by the skill guessing a better tag next time on its own.",
+      "expected_output": "Explains the tag came from the closed vocabulary in Meta/Tag Registry.md's Tag column, chosen because it was the best existing fit; clarifies the skill never invents a new tag on a note directly, and if the fit was too loose, that's feedback the skill would want reflected by editing the registry (e.g. narrowing the candidate or marking a synonym as abgelehnt) rather than by the skill guessing a better tag next time on its own.",
       "files": []
     },
     {
       "id": 8,
       "prompt": "Ein Lauf hat vorhin falsche Verweise gesetzt, kannst du das rückgängig machen?",
-      "expected_output": "Points to the run's journal file under 99 Meta/references/connect-notes-<date>-<time>.json and uses the reverse snippet from references/frontmatter-bearbeitung.md to remove exactly the tags/links that run added, guarded by each note's recorded body_sha256 (skipping and reporting any note whose body has changed since, rather than forcing the removal) — explicitly not relying on git revert, since Obsidian Git's automatic commits mix unrelated changes and may be stale.",
+      "expected_output": "Points to the run's journal file under Meta/references/connect-notes-<date>-<time>.json and uses the reverse snippet from references/frontmatter-bearbeitung.md to remove exactly the tags/links that run added, guarded by each note's recorded body_sha256 (skipping and reporting any note whose body has changed since, rather than forcing the removal) — explicitly not relying on git revert, since Obsidian Git's automatic commits mix unrelated changes and may be stale.",
       "files": []
     }
   ]

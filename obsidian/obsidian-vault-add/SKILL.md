@@ -241,10 +241,10 @@ Also add the new entry to the appropriate download script so future re-runs incl
 
 | Type    | Script                                       |
 | ------- | -------------------------------------------- |
-| book    | `99 Meta/scripts/download-book-covers.py`    |
-| podcast | `99 Meta/scripts/download-podcast-covers.py` |
-| show    | `99 Meta/scripts/download-series-covers.py`  |
-| movie   | `99 Meta/scripts/download-movie-covers.py`   |
+| book    | `Meta/scripts/download-book-covers.py`    |
+| podcast | `Meta/scripts/download-podcast-covers.py` |
+| show    | `Meta/scripts/download-series-covers.py`  |
+| movie   | `Meta/scripts/download-movie-covers.py`   |
 
 Countries, cities, and persons have no dedicated download script — skip this step for those types.
 
