@@ -74,7 +74,7 @@ tags:
   - 🤖
   - MOC
   - <Kategorie-Tag>
-urls:
+url:
 related:
   - "[[<übergeordnete MOC oder 00 - Index>]]"
 reference:

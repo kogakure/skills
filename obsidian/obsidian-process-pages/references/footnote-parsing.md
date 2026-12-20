@@ -29,10 +29,10 @@ General pattern: `[^id]: <author>(YYYY): <title>, <<url>>.`
 
 1. Find every `[^id]: ...` line in the body. For each:
    - `id` → append to `reference` frontmatter list (dedupe if already present).
-   - author segment → parse into one or more `[[Wikilink]]` names for `authors`.
+   - author segment → parse into one or more `[[Wikilink]]` names for `author`.
    - year → `year`.
-   - title (strip `_..._` markers) → `sources` (plain string, never wikilinked).
-   - url (strip `<...>`) → append to `urls`.
+   - title (strip `_..._` markers) → `source` (plain string, never wikilinked).
+   - url (strip `<...>`) → append to `url`.
    - if the url's domain maps to a known publication (see table below) → `publication: "[[Name]]"`.
 2. Find every inline `[^id]` marker in the body matching one of the ids just parsed and delete it.
    - If a position marker like `[28:55]` (timestamp) or a page number immediately precedes the
