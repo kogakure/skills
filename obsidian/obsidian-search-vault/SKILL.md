@@ -32,7 +32,7 @@ The vault is indexed one collection per folder. Sizes are indicative, not exact.
 | `permanent`        | `04 Permanent`                 | Evergreen atomic Zettelkasten notes — the core of the vault |  3900 |
 | `quotes`           | `03 Resources/Zitate`          | Quotations with their author and source                     |  2000 |
 | `areas`            | `02 Areas`                     | Ongoing areas: essays, fitness, languages, work             |   520 |
-| `daily`            | `06 Daily`                     | Daily journal entries: read, watched, trained, thought      |   270 |
+| `daily`            | `06 Daily`, `Daily`            | Daily journal entries: read, watched, trained, thought      |   270 |
 | `people`           | `03 Resources/Personen`        | Biographical notes on real and fictional persons            |   155 |
 | `moc`              | `00 Maps of Content`           | Maps of Content — thematic navigation hubs                  |   140 |
 | `literature-notes` | `03 Resources/Literatur Notes` | Notes from books, talks, articles and videos                |   140 |

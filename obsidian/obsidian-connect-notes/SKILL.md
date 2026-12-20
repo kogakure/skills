@@ -106,7 +106,7 @@ Every run (any mode) refreshes the registry's derived counts and appends newly o
 Read `references/kandidaten-auswahl.md` for the exact selector, the full exclusion list with
 reasons, and the idempotence argument. Summary: the pool is every note under the scope's folders
 minus anything tagged `🔒`, `❓`, `🤖`, `🔗`, `MOC`, or `Übersicht`, minus `type: Daily
-Note`/`Quote`/`Outline`, minus unparseable frontmatter, minus `pages/`, `06 Daily/`, `Meta/`, `Templates/`,
+Note`/`Quote`/`Outline`, minus unparseable frontmatter, minus `pages/`, `06 Daily/`, `Daily/`, `Meta/`, `Templates/`,
 notes tagged `archived`, and (unless `--include-quotes`) the quotes in `References/`.
 
 `🔗` is the processed marker — a note that gets it is permanently out of the pool. This is what
@@ -145,7 +145,7 @@ still the old single `zettelkasten` collection — tell the user and fall back t
 ### 4. Filter candidates
 
 Drop, in order: the note itself · anything already in its `related:` · anything under
-`06 Daily/`, `Meta/`, `Templates/`, or `pages/` · anything tagged `🔒` · any title that is a duplicated
+`06 Daily/`, `Daily/`, `Meta/`, `Templates/`, or `pages/` · anything tagged `🔒` · any title that is a duplicated
 basename (list in `references/kandidaten-auswahl.md` — resolution is undefined for these). Keep
 at most 8.
 
@@ -264,7 +264,7 @@ current). Rely instead on the run journal and its reverse snippet, both describe
   permitted body operation on one; no rewording, no additions, no deletions of content.
 - Never delete, reorder, or rewrite an existing tag, link, or heading anywhere.
 - Never `mv`, `rm`, or rename anything.
-- Never enter `pages/`, `06 Daily/`, or any `🔒`-tagged note.
+- Never enter `pages/`, `06 Daily/`, `Daily/`, or any `🔒`-tagged note.
 - Never write outside the vault root; never use an absolute path.
 - Never invent a tag directly on a note — new tags are born in the registry, where the human
   sees them, never on a note first.
