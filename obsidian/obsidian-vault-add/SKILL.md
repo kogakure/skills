@@ -61,13 +61,13 @@ If the note already exists, inform the user and stop (unless they want to update
 
 | Type    | Path                               | Template           |
 | ------- | ---------------------------------- | ------------------ |
-| book    | `03 Resources/Bücher/<title>.md`   | `Book Template`    |
-| podcast | `03 Resources/Podcasts/<title>.md` | `Podcast Template` |
-| show    | `03 Resources/Serien/<title>.md`   | `TV Show Template` |
-| movie   | `03 Resources/Filme/<title>.md`    | `Movie Template`   |
-| person  | `03 Resources/Personen/<title>.md` | `Person Template`  |
-| country | `03 Resources/Länder/<title>.md`   | `Country`          |
-| city    | `03 Resources/Städte/<title>.md`   | `City`             |
+| book    | `References/<title>.md`   | `Book Template`    |
+| podcast | `References/<title>.md` | `Podcast Template` |
+| show    | `References/<title>.md`   | `TV Show Template` |
+| movie   | `References/<title>.md`    | `Movie Template`   |
+| person  | `References/<title>.md` | `Person Template`  |
+| country | `References/<title>.md`   | `Country`          |
+| city    | `References/<title>.md`   | `City`             |
 
 ```bash
 obsidian create path="<path>" template="<Template>" 2>/dev/null | grep -Ev "^(20[0-9]{2}-|Your Obsidian)"
@@ -131,7 +131,7 @@ if cover_id:
     # download and save as WebP using Pillow
 ```
 
-Output path: `99 Meta/assets/books/<title> (<first author>).webp`
+Output path: `Attachments/<title> (<first author>).webp`
 
 **Podcast** — iTunes Search API:
 
@@ -148,7 +148,7 @@ artwork = data["results"][0].get("artworkUrl600") if data["results"] else None
 # download and save as WebP using Pillow
 ```
 
-Output path: `99 Meta/assets/podcasts/<title>.webp`
+Output path: `Attachments/<title>.webp`
 
 **TV show** — TVMaze API:
 
@@ -164,7 +164,7 @@ image_url = data.get("image", {}).get("original") or data.get("image", {}).get("
 # download and save as WebP using Pillow
 ```
 
-Output path: `99 Meta/assets/series/<title>.webp`
+Output path: `Attachments/<title>.webp`
 
 **Movie** — Wikipedia REST API (search for poster):
 
@@ -180,7 +180,7 @@ image_url = data.get("originalimage", {}).get("source") or data.get("thumbnail",
 # download and save as WebP using Pillow
 ```
 
-Output path: `99 Meta/assets/movies/<title>.webp`
+Output path: `Attachments/<title>.webp`
 
 **Country** — Wikipedia REST API (flag or representative image):
 
@@ -196,7 +196,7 @@ image_url = data.get("originalimage", {}).get("source") or data.get("thumbnail",
 # download and save as WebP using Pillow
 ```
 
-Output path: `99 Meta/assets/countries/<title>.webp`
+Output path: `Attachments/<title>.webp`
 
 **Person** — Wikipedia REST API, then resize to max 800px on longest side:
 
@@ -212,7 +212,7 @@ image_url = data.get("originalimage", {}).get("source") or data.get("thumbnail",
 # download, resize to max 800px longest side, save as WebP using Pillow
 ```
 
-Output path: `99 Meta/assets/people/<title>.webp`
+Output path: `Attachments/<title>.webp`
 
 **City** — Wikipedia REST API:
 
@@ -228,7 +228,7 @@ image_url = data.get("originalimage", {}).get("source") or data.get("thumbnail",
 # download and save as WebP using Pillow
 ```
 
-Output path: `99 Meta/assets/cities/<title>.webp`
+Output path: `Attachments/<title>.webp`
 
 **After successful download:**
 

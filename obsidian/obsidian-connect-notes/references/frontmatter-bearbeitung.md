@@ -182,7 +182,7 @@ Format, one file per run, following the existing precedent
   "pool_before": 4385,
   "notes": [
     {
-      "path": "04 Permanent/Nudge und Verhaltensökonomie.md",
+      "path": "Notes/Nudge und Verhaltensökonomie.md",
       "tags_added": ["Ökonomie", "🔗"],
       "related_added": ["[[Wirtschaft & Ökonomie]]"],
       "updated_set": "2026-07-29T14:31",

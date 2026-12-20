@@ -82,7 +82,7 @@ Examples:
 Run from the vault root. All paths below are relative to it.
 
 ```bash
-test -d "00 Maps of Content" && test -d "04 Permanent" && test -f ".prettierrc.json" \
+test -d "References" && test -d "Notes" && test -f ".prettierrc.json" \
   || echo "NOT AT VAULT ROOT — abort"
 command -v prettier >/dev/null || echo "prettier missing — abort"
 python3 -c "import sys; assert sys.version_info >= (3,9)" || echo "Python too old — abort"

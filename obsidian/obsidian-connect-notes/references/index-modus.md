@@ -1,6 +1,6 @@
 # Index-Modus
 
-Target for `00 Maps of Content/00 - Index.md`: two levels — fixed `##` domain headings, a flat
+Target for `Notes/00 - Index.md`: two levels — fixed `##` domain headings, a flat
 alphabetical `- [[MOC]]` bullet list under each. Only MOCs with a row in the registry's
 `## Kategorien` table are eligible for a place in the Index; the long tail of every other MOC
 stays reachable through the existing `99 Meta/bases/Maps of Content.base` view. A hundred-plus
@@ -41,7 +41,7 @@ Run this exact sequence, and abort rather than write if step 3 fails:
    report it as broken.
 5. Write the result, then:
    ```bash
-   prettier --write "00 Maps of Content/00 - Index.md"
+   prettier --write "Notes/00 - Index.md"
    ```
 
 ## Incrementality across runs

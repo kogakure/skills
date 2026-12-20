@@ -9,7 +9,7 @@ description: >
   "process N notes", "process N pages", "clean up pages", "sort old notes", or any
   request to work through the pages/ archive. This is NOT obsidian-process-notes
   (which builds a separate wiki vault from inbox/ clippings) — this skill sorts the
-  vault's own legacy pages/ folder into 04 Permanent/ and 03 Resources/.
+  vault's own legacy pages/ folder into Notes/ and References/.
 allowed-tools: Bash(obsidian*), Bash(python3*), Bash(prettier*), Bash(ls*), Bash(mv*), Bash(test*), Bash(grep*), Bash(wc*), Bash(qmd*), Read, Edit, Write
 ---
 
@@ -241,7 +241,7 @@ and say so), or the `prettier` binary is unavailable.
 After the batch finishes (or after a `--dry-run` pass), report:
 
 - Selected / processed / `❓`-skipped / collision counts.
-- Per-type move counts, e.g. `Quote → 03 Resources/Zitate/: 6`, `Note → 04 Permanent/: 12`.
+- Per-type move counts, e.g. `Quote → References/: 6`, `Note → Notes/: 12`.
 - List of moved files: `<name>.md → <destination-folder>/`.
 - List of `❓`-skipped files with a one-line reason each.
 - How many notes remain in `pages/` afterward.

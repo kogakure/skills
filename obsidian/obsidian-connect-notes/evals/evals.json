@@ -34,7 +34,7 @@
     {
       "id": 6,
       "prompt": "Vernetze 10 Notizen --scope core --pure-random --seed 42",
-      "expected_output": "Uses the core scope (04 Permanent/ only), disables the gaps-first preference in favor of literal uniform random sampling over the whole eligible pool, and uses seed 42 — reporting that seed as a provenance record, explicitly noting it is not a guarantee of reproducing the same batch on a later run since the pool shrinks as notes get marked 🔗.",
+      "expected_output": "Uses the core scope (Notes/ only), disables the gaps-first preference in favor of literal uniform random sampling over the whole eligible pool, and uses seed 42 — reporting that seed as a provenance record, explicitly noting it is not a guarantee of reproducing the same batch on a later run since the pool shrinks as notes get marked 🔗.",
       "files": []
     },
     {
