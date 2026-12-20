@@ -24,7 +24,7 @@ aliases:
 tags:
   - 🤖
   - MOC
-urls:
+url:
 related:
   - "[[00 - Index]]"
 ---

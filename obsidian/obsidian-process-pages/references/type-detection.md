@@ -26,7 +26,7 @@ Otherwise classify as **Note** — including when the body *contains* a blockquo
 **Book-tagged study notes are a trap**: a note titled "Animal Farm" with tag `Buch` that
 contains a bulleted analysis is a **Note** (a permanent note *about* the book), not a
 **Book** resource record. Only classify as `type: Book` when the note itself is the book's
-resource record (has/should have book metadata: authors, published year, pages, genres) —
+resource record (has/should have book metadata: author, published year, pages, genre) —
 this essentially never happens in `pages/`, since Book records live in `References/`.
 When genuinely unsure whether a note is a study-note-about-X vs a resource-record-for-X → `❓`.
 

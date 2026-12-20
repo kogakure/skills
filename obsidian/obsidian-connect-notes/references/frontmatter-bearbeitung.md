@@ -29,8 +29,8 @@ rebuild over the whole vault with zero body differences.
 ```python
 import os, re, sys, hashlib, tempfile, yaml
 
-ORDER = ["type", "created", "updated", "aliases", "tags", "urls", "related",
-         "authors", "sources", "year", "reference"]
+ORDER = ["type", "created", "updated", "aliases", "tags", "url", "related",
+         "author", "source", "year", "reference"]
 
 def parse(path):
     raw = open(path, "rb").read()
@@ -117,7 +117,7 @@ def commit(path, raw, lines, end, new_fm):
 - **Deduplicated** against existing values (and, per the tagging rules, against `Absorbiert`
   synonyms already present — that check happens before calling `set_list`, not inside it).
 - **Canonical insertion point.** A missing key is inserted at the position the `Note Template.md`
-  field order implies (`type, created, updated, aliases, tags, urls, related, authors, sources,
+  field order implies (`type, created, updated, aliases, tags, url, related, author, source,
   year, reference`), not appended at the end of the block.
 - **Fail-closed.** `parse()` raises on any structural anomaly (bad bytes, no frontmatter,
   unclosed frontmatter, invalid YAML, frontmatter that isn't a map) — catch it at the call site,

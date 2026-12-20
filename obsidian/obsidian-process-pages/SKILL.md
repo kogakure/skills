@@ -4,7 +4,7 @@ description: >
   Batch-clean and sort old unsorted notes in the pages/ folder of the Obsidian
   Zettelkasten vault: classify each note's type (Note, Quote, Book, Person, etc.),
   rebuild frontmatter in the correct template field order, strip inline footnotes
-  into structured fields (authors, year, sources, publication, published, urls,
+  into structured fields (author, year, source, publication, published, url,
   reference), run prettier, and move the note to its target folder. Trigger on
   "process N notes", "process N pages", "clean up pages", "sort old notes", or any
   request to work through the pages/ archive. This is NOT obsidian-process-notes
@@ -93,7 +93,7 @@ guess — treat this note as ambiguous (❓ + skip).
 
 ### 3b. Quote attribution line (independent of footnotes)
 
-For every note classified `type: Quote`, `authors` **must** end up populated — this holds
+For every note classified `type: Quote`, `author` **must** end up populated — this holds
 whether or not the note has a footnote. Most quotes carry their real citation in the
 attribution line right under the blockquote, not in a footnote:
 
@@ -111,27 +111,27 @@ attribution line right under the blockquote, not in a footnote:
 
 Parse that line every time, independent of whether a footnote also exists:
 
-- The `[[Wikilink]]` name(s) right after the blockquote → `authors`. Multiple names joined
+- The `[[Wikilink]]` name(s) right after the blockquote → `author`. Multiple names joined
   by `and`/`und`/`,` → split, same rule as footnote multi-author splitting.
-- A podcast/article/book title after the author (plain text or `[Text](url)`) → `sources`.
+- A podcast/article/book title after the author (plain text or `[Text](url)`) → `source`.
 - A trailing date (`16. Jul 2024`, `12. Jul 2023`) → `published` (full `YYYY-MM-DD` only) and
   `year`.
 - A verse/chapter/timestamp (`Verse 316`, `6.2.35b`, `[52:00]`) → `position`.
-- A bare URL in the attribution line (not already in `urls`) → append to `urls`.
+- A bare URL in the attribution line (not already in `url`) → append to `url`.
 
-**Never let a footnote's byline silently stand in for `authors` on a Quote.** A footnote
+**Never let a footnote's byline silently stand in for `author` on a Quote.** A footnote
 often cites the *reporter* (a video creator, journalist, podcast host) who is not the person
 being quoted — e.g. a Mussolini quote sourced via an "Academy of Ideas" YouTube essay has
 footnote author `[[Academy of Ideas]]`, but the actual speaker in the attribution line is
-`[[Benito Mussolini]]`. `authors` on a Quote note means "who said/wrote these words," which
+`[[Benito Mussolini]]`. `author` on a Quote note means "who said/wrote these words," which
 is the name in the attribution line, not necessarily the footnote's byline. When both exist
-and agree, no conflict. When they disagree, the attribution line wins for `authors`; the
-footnote's byline/source still legitimately fills `sources`/`urls`/`reference` (it's still
+and agree, no conflict. When they disagree, the attribution line wins for `author`; the
+footnote's byline/source still legitimately fills `source`/`url`/`reference` (it's still
 where you found the quote). If a Quote genuinely has no named speaker (an anonymous quote,
-an organization's own public statement), it's fine for `authors` to be the reporter/reporting
+an organization's own public statement), it's fine for `author` to be the reporter/reporting
 org instead — that's not a violation of this rule, just the note's only available author.
 
-Before finishing a Quote note, re-check: is `authors` non-empty? If not, look again at the
+Before finishing a Quote note, re-check: is `author` non-empty? If not, look again at the
 blockquote's attribution line — it's very rarely actually missing.
 
 ### 4. Rebuild frontmatter
@@ -143,15 +143,15 @@ folder). Rules:
 - Preserve `created` exactly as it currently appears (don't reformat date-only vs datetime).
 - Set `updated` to the current datetime (`YYYY-MM-DDTHH:MM`) — every processed note gets a
   fresh `updated`, even if it already had one.
-- Keep existing `aliases`, `tags`, `related`, `urls` values; merge in anything newly extracted
+- Keep existing `aliases`, `tags`, `related`, `url` values; merge in anything newly extracted
   from footnotes (don't discard existing entries).
 - Keep the type's mandated tag if the template specifies one (e.g. Quote → `Zitat`, Book →
   `Buch`). If reclassifying a `Zitat`-tagged Note into `type: Quote`, keep the `Zitat` tag and
   switch to the Quote field order.
-- Map footnote-extracted data per `references/footnote-parsing.md`: `authors` as
-  `[[Wikilink]]` list, `sources` as a plain string (never wikilinked), `year`, `publication`
+- Map footnote-extracted data per `references/footnote-parsing.md`: `author` as
+  `[[Wikilink]]` list, `source` as a plain string (never wikilinked), `year`, `publication`
   as `[[Wikilink]]` (Quote/Literature Note only, best-effort), `published` only with a full
-  `YYYY-MM-DD`, `urls` list, `reference` list of footnote ids.
+  `YYYY-MM-DD`, `url` list, `reference` list of footnote ids.
 - Drop any frontmatter field that isn't part of the target type's template.
 - Never write a bare `[[Text: With A Colon]]` wikilink — a colon inside double brackets is
   invalid syntax and prettier will silently mangle it (drops everything after the colon).
@@ -192,7 +192,7 @@ Skip this entire step under `--dry-run` — just record the planned destination.
 
 ### 7. `--enrich` (optional, only if the user passed this flag)
 
-If an `authors`/`related` wikilink points to an existing Person (or other resource) note that
+If an `author`/`related` wikilink points to an existing Person (or other resource) note that
 is missing expected fields or otherwise malformed, invoke the `obsidian-vault-add` skill to
 fill it in, explicitly preserving whatever information is already in that note. Do not create
 notes for wikilinks that don't resolve to anything yet — leave those as ordinary (red) links.
@@ -202,13 +202,13 @@ notes for wikilinks that don't resolve to anything yet — leave those as ordina
 Before writing the end-of-batch report, spot-check the batch's own output, not just the
 plan:
 
-- Every moved `type: Quote` file has a non-empty `authors` field (see step 3b). An empty
-  `authors` on a Quote is a processing bug, not an acceptable outcome — go back and fix it
+- Every moved `type: Quote` file has a non-empty `author` field (see step 3b). An empty
+  `author` on a Quote is a processing bug, not an acceptable outcome — go back and fix it
   rather than reporting the batch done.
 - No `[[...]]` in any touched file contains a bare colon (see the wikilink-colon rule in
   `references/templates.md`).
 
-This check is cheap (grep for `authors:\n(  - .*\n)*` immediately followed by a non-list
+This check is cheap (grep for `author:\n(  - .*\n)*` immediately followed by a non-list
 field, or for `\[\[[^\]|]*:[^\]|]*\]\]`) and catches the two most common silent failure modes
 of this skill.
 

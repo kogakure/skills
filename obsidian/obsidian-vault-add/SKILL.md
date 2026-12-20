@@ -84,19 +84,19 @@ Edit the note file directly (Read then Edit) — do NOT use `obsidian property:s
 - Keep any fields already filled in; only add/update empty fields
 - Keep all existing body content (sections, lists, notes)
 
-**Book frontmatter fields**: `aliases`, `tags: [Buch]`, `photo`, `urls`, `published` (YYYY-MM-DD), `authors` (list), `genres` (list), `rating`, `pages`
+**Book frontmatter fields**: `aliases`, `tags: [Buch]`, `cover`, `url`, `published` (YYYY-MM-DD), `author` (list), `genre` (list), `rating`, `pages`
 
-**Podcast frontmatter fields**: `aliases`, `tags: [Podcast]`, `photo`, `urls`, `hosts` (list), `guests`, `genres` (list), `language`, `rating`, `status`, `started`, `ended`, `episodes`
+**Podcast frontmatter fields**: `aliases`, `tags: [Podcast]`, `cover`, `url`, `host` (list), `guests`, `genre` (list), `language`, `rating`, `status`, `start`, `end`, `episodes`
 
-**TV show frontmatter fields**: `aliases`, `tags: [Serie]`, `photo`, `urls`, `actors` (list), `genres` (list), `rating`, `imdb_rating`, `network`, `seasons`, `episodes`
+**TV show frontmatter fields**: `aliases`, `tags: [Serie]`, `cover`, `url`, `cast` (list), `genre` (list), `rating`, `imdb-rating`, `network`, `seasons`, `episodes`
 
-**Movie frontmatter fields**: `aliases`, `tags: [Film]`, `photo`, `urls`, `directors` (list), `actors` (list), `genres` (list), `rating`, `imdb_rating`, `year`
+**Movie frontmatter fields**: `aliases`, `tags: [Film]`, `cover`, `url`, `director` (list), `cast` (list), `genre` (list), `rating`, `imdb-rating`, `year`
 
-**Country frontmatter fields**: `aliases`, `tags: [Land]`, `photo`, `urls`, `capital`, `continent`, `language` (list), `currency`, `visited`, `rating`, `cities` (list of wikilinks to known city notes)
+**Country frontmatter fields**: `aliases`, `tags: [Land]`, `cover`, `url`, `capital`, `continent`, `language` (list), `currency`, `visited`, `rating`, `cities` (list of wikilinks to known city notes)
 
-**Person frontmatter fields**: `aliases` (other names, pen names, maiden names), `tags` (Mann/Frau, nationality country, domain tags like Schriftsteller/Philosoph/etc.), `photo`, `urls`, `related`, `birthday` (YYYY-MM-DD), `death` (YYYY-MM-DD or empty), `location`, `quotes` (list of wikilinks), `books` (list of wikilinks to vault book notes), `articles`, `podcasts`, `videos`
+**Person frontmatter fields**: `aliases` (other names, pen names, maiden names), `tags` (Mann/Frau, nationality country, domain tags like Schriftsteller/Philosoph/etc.), `cover`, `url`, `related`, `birthday` (YYYY-MM-DD), `death` (YYYY-MM-DD or empty), `location`, `quotes` (list of wikilinks), `books` (list of wikilinks to vault book notes), `articles`, `podcasts`, `videos`
 
-**City frontmatter fields**: `aliases`, `tags: [Stadt]`, `photo`, `urls`, `country` (wikilink), `region`, `language` (list), `visited`, `rating`
+**City frontmatter fields**: `aliases`, `tags: [Stadt]`, `cover`, `url`, `country` (wikilink), `region`, `language` (list), `visited`, `rating`
 
 **YAML quoting rule**: Any frontmatter value that contains a colon must be wrapped in double quotes — including titles, descriptions, aliases, and all string fields. Example: `title: "Book: Subtitle"`, `aliases: ["Book: Subtitle"]`.
 
@@ -232,7 +232,7 @@ Output path: `Attachments/<title>.webp`
 
 **After successful download:**
 
-1. Set `photo: <filename>` in frontmatter (Edit the file)
+1. Set `cover: <filename>` in frontmatter (Edit the file)
 2. Add `![[<filename>]]` to the note body using Edit (insert before the description paragraph) — do NOT use `obsidian prepend`, as it escapes the `!` and produces `\![[...]]`
 
 If cover download fails, note it to the user and continue without a photo.

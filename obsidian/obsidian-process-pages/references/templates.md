@@ -3,119 +3,119 @@
 Source of truth: `Templates/Archive/` in the vault. Only `Daily Template.md` uses
 Templater syntax — every template below has **static** frontmatter. Field order matters:
 rebuild frontmatter in exactly this order, keeping any extra pre-existing fields (aliases,
-tags, related, urls values) but dropping fields not in the template.
+tags, related, url values) but dropping fields not in the template.
 
 Always: preserve `created` verbatim as found. Set `updated` to now (`YYYY-MM-DDTHH:MM`).
 
 ## Note → `Notes/`
 
 ```
-type, created, updated, aliases, tags, urls, related, authors, sources, year, reference
+type, created, updated, aliases, tags, url, related, author, source, year, reference
 ```
 
 ## Quote → `References/`
 
 ```
-type, created, updated, aliases, tags (- Zitat), urls, related, authors, publication,
-sources, published, language, position, year, reference
+type, created, updated, aliases, tags (- Zitat), url, related, author, publication,
+source, published, language, position, year, reference
 ```
 
 ## Book → `References/`
 
 ```
-type, created, updated, aliases, tags (- Buch), photo, urls, published, authors,
-genres, rating, pages, reference
+type, created, updated, aliases, tags (- Buch), cover, url, published, author,
+genre, rating, pages, reference
 ```
 
 ## Movie → `References/`
 
 ```
-type, created, updated, aliases, reference, tags (- Film), photo, urls, year,
-directors, actors, genres, rating, IMDb rating
+type, created, updated, aliases, reference, tags (- Film), cover, url, year,
+director, cast, genre, rating, imdb-rating
 ```
 
 ## TV Show → `References/`
 
 ```
-type, created, updated, aliases, reference, tags (- TV-Show), urls, related, photo,
-directors, actors, genres, rating, IMDb rating, network, started, ended, seasons, episodes
+type, created, updated, aliases, reference, tags (- TV-Show), url, related, cover,
+director, cast, genre, rating, imdb-rating, network, start, end, seasons, episodes
 ```
 
 ## Person → `References/`
 
 ```
-type, created, updated, aliases, tags, photo, urls, related, birthday, death,
+type, created, updated, aliases, tags, cover, url, related, birthday, death,
 location, quotes, books, articles, podcasts, videos
 ```
 
 ## Podcast → `References/`
 
 ```
-type, created, updated, aliases, reference, tags, photo, urls, hosts, guests,
-genres, language, rating, status, started, ended, episodes
+type, created, updated, aliases, reference, tags, cover, url, host, guests,
+genre, language, rating, status, start, end, episodes
 ```
 
 ## Country → `References/`
 
 ```
-type, created, updated, aliases, tags (- Land), urls, related, capital, continent,
-language, currency, photo, visited, rating, cities
+type, created, updated, aliases, tags (- Land), url, related, capital, continent,
+language, currency, cover, visited, rating, cities
 ```
 
 ## City → `References/`
 
 ```
-type, created, updated, aliases, tags (- Stadt), urls, related, country, region,
-language, photo, visited, rating
+type, created, updated, aliases, tags (- Stadt), url, related, country, region,
+language, cover, visited, rating
 ```
 
 ## Place → `References/`
 
 ```
-type, created, updated, aliases, tags (- Ort), urls, related, visited, photo,
+type, created, updated, aliases, tags (- Ort), url, related, visited, cover,
 city, country, category, address, location, rating
 ```
 
 ## Company → `References/`
 
 ```
-type, created, updated, aliases, tags, urls, related, photo, category, rating,
+type, created, updated, aliases, tags, url, related, cover, category, rating,
 visited, place, address, zip, city, location, telephone, email
 ```
 
 ## Product → `References/`
 
 ```
-type, created, updated, aliases, tags, photo, urls, related, manufacturer, product,
+type, created, updated, aliases, tags, cover, url, related, manufacturer, product,
 date of acquisition, abolition date, price, rating
 ```
 
 ## Lyrics → `References/`
 
 ```
-type, created, updated, aliases, tags (- Lyrics), urls, related, authors, album,
+type, created, updated, aliases, tags (- Lyrics), url, related, author, album,
 year, language, song, reference
 ```
 
 ## Prompt → `References/`
 
 ```
-type, created, updated, aliases, tags (- Prompt), urls, related, authors, sources,
+type, created, updated, aliases, tags (- Prompt), url, related, author, source,
 model, version, purpose, use case
 ```
 
 ## Trip → `References/`
 
 ```
-type, created, updated, aliases, tags (- Reise), urls, related, photo, startdate,
-enddate, country, cities, places, companions, rating
+type, created, updated, aliases, tags (- Reise), url, related, cover, start,
+end, country, cities, places, companions, rating
 ```
 
 ## Literature Note → `Notes/`
 
 ```
-type, created, updated, aliases, tags, urls, related, authors, publication,
-sources, reference, completed
+type, created, updated, aliases, tags, url, related, author, publication,
+source, reference, completed
 ```
 
 Body starts with `## Zusammenfassung` and `## Notizen` headers if not already present —
@@ -123,10 +123,10 @@ but do not fabricate content, only keep what exists.
 
 ## Field-value conventions
 
-- `authors`: list of `[[Wikilink]]`.
-- `sources`: plain string (list), never a wikilink — strip `[[...]]` brackets if present.
+- `author`: list of `[[Wikilink]]`.
+- `source`: plain string (list), never a wikilink — strip `[[...]]` brackets if present.
 - `publication`: `[[Wikilink]]` (Quote / Literature Note only).
-- `urls`: list of bare URLs (no angle brackets).
+- `url`: list of bare URLs (no angle brackets).
 - `reference`: list of footnote ids (e.g. `henderson2021bf`).
 - `published`: `YYYY-MM-DD`, only when year+month+day are all known; otherwise omit the field.
 - `year`: bare year number/string.
