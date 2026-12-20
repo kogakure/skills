@@ -1,5 +1,10 @@
 # Write pipeline
 
+> [!warning] Disabled
+> Mirroring is switched off (`MIRROR_ENABLED = False` in `scripts/linear_sync.py`): `apply` and
+> `sync` refuse with `MIRRORING DISABLED` and write nothing. This document describes the pipeline
+> as it runs when the switch is turned back on.
+
 Implemented in `scripts/linear_sync.py`. This document explains **why** the order is what it is
 — every item below is a failure mode that actually occurred, not theory.
 

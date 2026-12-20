@@ -37,6 +37,9 @@ from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+# The owner stopped mirroring Linear into the vault: apply/sync refuse to write, plan/fetch
+# stay read-only. Flip to True (and point MIRROR_ROOT at a folder that exists) to re-enable.
+MIRROR_ENABLED = False
 MIRROR_ROOT = ("01 Projects", "Linear")
 CENSUS_TTL_DAYS = 7
 NAME_MAX_BYTES = 200
@@ -1855,6 +1858,10 @@ def main() -> None:
     if len(sys.argv) < 2 or sys.argv[1] not in ("plan", "apply", "fetch", "sync"):
         die("Usage: linear_sync.py {plan|apply|fetch|sync} < payload.json")
     mode = sys.argv[1]
+    if mode in ("apply", "sync") and not MIRROR_ENABLED:
+        die("MIRRORING DISABLED: the Linear mirror into the vault is switched off "
+            "(MIRROR_ENABLED = False in linear_sync.py). Nothing was written; "
+            "plan and fetch still work read-only.")
     payload = _load()
     if mode == "fetch":
         out = mode_fetch(payload)

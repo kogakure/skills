@@ -13,10 +13,17 @@ description: >
   obsidian-connect-notes (tags and cross-links existing notes), NOT obsidian-process-pages
   (sorts a legacy `pages/` folder), NOT obsidian-search-vault (read-only search).
   Writes only inside `01 Projects/Linear/<Project>/` and never writes back to Linear.
+  CURRENTLY DISABLED: the owner stopped mirroring Linear into the vault; `apply`/`sync` refuse.
 allowed-tools: Bash(python3*), Bash(prettier*), Bash(qmd*), Bash(ls*), Bash(test*), Bash(grep*), Bash(mkdir*), Bash(obsidian backlinks*), Bash(obsidian unresolved*), ToolSearch, Read, mcp__claude_ai_Linear__list_projects, mcp__claude_ai_Linear__get_project, mcp__claude_ai_Linear__list_issues, mcp__claude_ai_Linear__get_issue, mcp__claude_ai_Linear__list_comments
 ---
 
 # obsidian-linear-sync
+
+> [!warning] Mirroring is disabled
+> The owner decided to stop mirroring Linear into the vault. `MIRROR_ENABLED = False` in
+> `scripts/linear_sync.py` makes `apply` and `sync` exit with a `MIRRORING DISABLED` error before
+> touching any file; `plan` and `fetch` stay read-only and still work. When asked to sync, tell
+> the user it is switched off and stop. Do not edit the script or work around the switch.
 
 Mirror a Linear project into an Obsidian vault as Markdown. **One-way: Linear → Markdown.**
 Nothing is ever written back — no mutating Linear tool, under any circumstances.
