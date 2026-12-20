@@ -107,7 +107,7 @@ Cheap tally, no note bodies read — measured at well under a second for the who
 ```python
 import os, re, collections, json
 
-INDEX = "00 Maps of Content/00 - Index.md"
+INDEX = "Notes/00 - Index.md"
 SENTINEL = {"🔒","⭐","❓","🤖","🔗","MOC","Übersicht","BOAT","Zitat","Buch","Podcast",
             "Person","Serie","TV-Show","Film","Prompt","Tagebuch","XING","Skill",
             "Lyrics","Outline"}
@@ -142,7 +142,9 @@ for root, dirs, fs in os.walk("."):
 
 idx = open(INDEX, encoding="utf-8").read()
 seeds = [re.sub(r"\|.*", "", m).strip() for m in re.findall(r"\[\[([^\]]+)\]\]", idx)]
-mocs = sorted(f[:-3] for f in os.listdir("00 Maps of Content") if f.endswith(".md"))
+# MOCs are flat in Notes/ since restructure 2027 Step 11: identified by the `MOC` tag
+mocs = sorted(f[:-3] for f in os.listdir("Notes") if f.endswith(".md")
+              and "MOC" in listvals(frontmatter(os.path.join("Notes", f)) or "", "tags"))
 
 print(json.dumps({
     "seeds": seeds,

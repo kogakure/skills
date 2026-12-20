@@ -11,21 +11,20 @@ so there's no reason to reach for grep at all.
 
 ## Scope
 
-`--scope wide` (default): `04 Permanent/`, `02 Areas/`, `01 Projects/`,
-`03 Resources/Literatur Notes/`, `03 Resources/Personen/`.
+`--scope wide` (default): `Notes/` (including former projects and areas),
+and the Person notes (`type: Person`) in `References/`. Literature notes are in `Notes/`.
 
-`--scope core`: `04 Permanent/` only.
+`--scope core`: `Notes/` only.
 
 ## Exclusions and why
 
 | Excluded | Reason |
 | --- | --- |
 | `pages/` | owned by `obsidian-process-pages` — two skills must never contend for one folder |
-| `00 Maps of Content/` | owned by `--mode moc` |
 | `06 Daily/` | journal entries; categorising a diary entry is noise, and it's owned by the daily/weekly skills |
-| `99 Meta/`, `05 Fleeting/`, `07 Archives/` | system files / transient by definition / frozen |
-| `03 Resources/Zitate/` | excluded unless `--include-quotes`: quotes already carry `Zitat`, and their topical home is arguably their source note; including ~2,000 of them by default would swamp every category count |
-| `03 Resources/Clippings/` | raw web captures, not the user's own thinking |
+| `99 Meta/`, tag `archived` | system files / frozen (archived notes live flat in `Notes/` since restructure 2027 Step 12) |
+| quotes in `References/` (`type: Quote`) | excluded unless `--include-quotes`: quotes already carry `Zitat`, and their topical home is arguably their source note; including ~2,000 of them by default would swamp every category count |
+| `Clippings/` | raw web captures, not the user's own thinking |
 | tag `🔒` | **hard exclude, no override flag, ever** — private content must never be sent to a remote model |
 | tag `❓` | `obsidian-process-pages`'s triage marker — respect it, don't reprocess |
 | tag `MOC` or `Übersicht` | these are Maps of Content; `--mode moc` owns them, even the ones living outside the folder |
@@ -39,10 +38,11 @@ so there's no reason to reach for grep at all.
 ```python
 import os, re, random, sys, json, yaml
 
-SCOPE_WIDE = ("04 Permanent", "02 Areas", "01 Projects",
-              "03 Resources/Literatur Notes", "03 Resources/Personen")
-SCOPE_CORE = ("04 Permanent",)
-BLOCK_TAGS = {"🔒", "❓", "🔗", "MOC", "Übersicht"}
+SCOPE_WIDE = ("Notes", "References")
+# References/ is flat (restructure 2027 Step 9): only these types count as in scope there
+REF_TYPES = {"Person"}
+SCOPE_CORE = ("Notes",)
+BLOCK_TAGS = {"🔒", "❓", "🔗", "MOC", "Übersicht", "archived"}
 BLOCK_TYPES = {"Daily Note", "Quote", "Outline"}
 
 def eligible(path):
@@ -61,6 +61,7 @@ def eligible(path):
         return "yaml-fehler"
     if d is not None and not isinstance(d, dict): return "yaml-keine-map"
     d = d or {}
+    if path.startswith("References/") and str(d.get("type", "")) not in REF_TYPES: return "typ"
     tags = d.get("tags") or []
     if isinstance(tags, str): tags = [tags]
     if BLOCK_TAGS & {str(x) for x in tags}: return "marker-tag"
@@ -76,7 +77,7 @@ def has_gaps(path):
 scope = SCOPE_WIDE if len(sys.argv) < 4 or sys.argv[3] != "core" else SCOPE_CORE
 include_quotes = "--include-quotes" in sys.argv
 if include_quotes:
-    scope = scope + ("03 Resources/Zitate",)
+    REF_TYPES.add("Quote")
 
 pool, skipped = [], {}
 for root, dirs, fs in os.walk("."):

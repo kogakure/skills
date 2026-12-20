@@ -4,7 +4,7 @@ description: >
   Vernetzt den Obsidian-Zettelkasten: wählt N zufällige, noch unbearbeitete Notizen
   (Standard 10, bevorzugt Notizen ohne Tags/Verweise), ergänzt breite Kategorie-Tags
   aus einer Kategorien-Registry (`99 Meta/Kategorien.md`) und Querverweise in
-  `related:`, pflegt die Maps of Content in `00 Maps of Content/` und strukturiert
+  `related:`, pflegt die Maps of Content (Tag `MOC` in `Notes/`) und strukturiert
   `00 - Index.md`. Trigger on "vernetze 10 Notizen", "verknüpfe Notizen",
   "kategorisiere Notizen", "Tags ergänzen", "Kategorien-Registry aktualisieren",
   "MOCs pflegen", "Index aufräumen", "connect notes", "link notes", "tag notes",
@@ -30,7 +30,7 @@ Run this skill from the vault root (the Obsidian Zettelkasten vault directory). 
 are relative to that root. Never read, write, or move anything outside it.
 
 **The governing distinction, stated once because everything below depends on it:** a "normale
-Notiz" is any note that is neither tagged `MOC`/`Übersicht` nor `00 Maps of Content/00 - Index.md`.
+Notiz" is any note that is neither tagged `MOC`/`Übersicht` nor `Notes/00 - Index.md`.
 On a normale Notiz, the skill may only touch frontmatter (`tags:`, `related:`, `updated:`) plus
 run `prettier --write` on it — content, wording, and structure of the body are never rewritten,
 reordered, or deleted. On a MOC file or the Index, the body may additionally be edited
@@ -45,21 +45,21 @@ Arguments: `<N> [--mode notes|moc|index|all] [--dry-run] [--scope core|wide] [--
   reference files). If N > 50, refuse and ask the user to run smaller batches instead — this
   skill is designed for many small runs, not one huge one.
 - `--mode` (default **notes**): `notes` tags/links individual notes; `moc` maintains
-  `00 Maps of Content/`; `index` structures `00 - Index.md`; `all` runs all three in that order
+  the `MOC`-tagged notes in `Notes/`; `index` structures `00 - Index.md`; `all` runs all three in that order
   (notes first, since it's what feeds new categories into `moc`, which feeds new entries into
   `index`).
 - `--dry-run`: plan everything — category decisions, link decisions, registry updates, MOC/Index
   diffs — print the full report, but write **nothing**: no note, no registry, no journal file.
   Recommend this for a user's first run of each mode.
-- `--scope` (default **wide**, only for `--mode notes`): `wide` = `04 Permanent/`,
-  `02 Areas/`, `01 Projects/`, `03 Resources/Literatur Notes/`, `03 Resources/Personen/`. `core` =
-  `04 Permanent/` only. See `references/kandidaten-auswahl.md` for the full exclusion list and why.
+- `--scope` (default **wide**, only for `--mode notes`): `wide` = `Notes/`
+  (including former projects and areas) and Person notes in `References/`. `core` =
+  `Notes/` only. See `references/kandidaten-auswahl.md` for the full exclusion list and why.
 - `--seed` (default: current `YYYYMMDDHHMM`, always printed): seeds the random batch selection.
   This is a **provenance record for the report, not a reproducibility guarantee** — replaying the
   same seed after a live run draws a different batch, because processed notes leave the pool.
 - `--pure-random`: sample uniformly over the whole eligible pool instead of the default
   gaps-first strategy (untagged/unlinked notes first, see `references/kandidaten-auswahl.md`).
-- `--include-quotes`: include `03 Resources/Zitate/` in the `--mode notes` pool. Off by default —
+- `--include-quotes`: include the quotes in `References/` (`type: Quote`) in the `--mode notes` pool. Off by default —
   see the exclusion table in `references/kandidaten-auswahl.md` for why.
 
 Examples: `Vernetze 10 Notizen`, `connect notes --dry-run`, `Pflege die MOCs --mode moc`,
@@ -70,7 +70,7 @@ If the user just says "vernetze Notizen" / "connect notes" with no number, use N
 ## Vorbedingungen (once per run, before touching anything)
 
 ```bash
-test -d "00 Maps of Content" && test -d "04 Permanent" && test -f ".prettierrc.json" \
+test -d "References" && test -d "Notes" && test -f ".prettierrc.json" \
   || echo "NICHT IM VAULT-ROOT — Abbruch"
 python3 -c "import yaml" || echo "PyYAML fehlt — Abbruch"
 obsidian unresolved total 2>/dev/null      # Baseline für die Nachprüfung am Ende
@@ -107,7 +107,7 @@ Read `references/kandidaten-auswahl.md` for the exact selector, the full exclusi
 reasons, and the idempotence argument. Summary: the pool is every note under the scope's folders
 minus anything tagged `🔒`, `❓`, `🤖`, `🔗`, `MOC`, or `Übersicht`, minus `type: Daily
 Note`/`Quote`/`Outline`, minus unparseable frontmatter, minus `pages/`, `06 Daily/`, `99 Meta/`,
-`05 Fleeting/`, `07 Archives/`, and (unless `--include-quotes`) `03 Resources/Zitate/`.
+notes tagged `archived`, and (unless `--include-quotes`) the quotes in `References/`.
 
 `🔗` is the processed marker — a note that gets it is permanently out of the pool. This is what
 makes repeated runs never redraw the same note. `🔒`-tagged notes have **no override flag**:
@@ -210,7 +210,7 @@ available and say so), or `prettier`/`python3`/`pyyaml` is unavailable.
 
 ## MOC-Modus (`--mode moc`)
 
-Read `references/moc-modus.md` in full before touching any file under `00 Maps of Content/` —
+Read `references/moc-modus.md` in full before touching any `MOC`-tagged note —
 it has the append-only rules, the new-MOC template, the marker-tag policy (`MOC` vs.
 `Übersicht`), and the caps (≤3 new MOCs, ≤10 appended links per existing MOC, per run).
 

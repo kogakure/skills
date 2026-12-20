@@ -172,7 +172,7 @@ def nfc(s: str) -> str:
 
 def vault_root() -> Path:
     p = Path.cwd()
-    for probe in ("00 Maps of Content", "04 Permanent", ".prettierrc.json"):
+    for probe in ("References", "Notes", ".prettierrc.json"):
         if not (p / probe).exists():
             die(f"NOT AT VAULT ROOT: '{probe}' missing in {p}")
     return p

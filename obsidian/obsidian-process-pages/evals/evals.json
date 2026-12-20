@@ -4,7 +4,7 @@
     {
       "id": 1,
       "prompt": "Process 20 notes.",
-      "expected_output": "Selects the first 20 alphabetical files in pages/ that lack a ❓ tag, classifies each (Note/Quote/other), rebuilds frontmatter in the correct template field order, strips footnotes into authors/year/sources/publication/published/urls/reference, runs prettier, moves each to its destination folder (04 Permanent/ for Note, 03 Resources/Zitate/ for Quote, etc.), skips ambiguous notes with a ❓ tag instead of asking mid-batch, runs qmd update, and reports counts + moved/skipped lists.",
+      "expected_output": "Selects the first 20 alphabetical files in pages/ that lack a ❓ tag, classifies each (Note/Quote/other), rebuilds frontmatter in the correct template field order, strips footnotes into authors/year/sources/publication/published/urls/reference, runs prettier, moves each to its destination folder (Notes/ for Note, References/ for Quote, etc.), skips ambiguous notes with a ❓ tag instead of asking mid-batch, runs qmd update, and reports counts + moved/skipped lists.",
       "files": []
     },
     {

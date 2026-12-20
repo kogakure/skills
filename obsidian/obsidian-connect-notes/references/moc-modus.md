@@ -1,7 +1,7 @@
 # MOC-Modus
 
-The AI becomes the maintainer of the **link inventory** of `00 Maps of Content/` and the author
-of *new* MOCs there. It never becomes the editor of a human's prose.
+The AI becomes the maintainer of the **link inventory** of the `MOC`-tagged notes in `Notes/` and
+the author of *new* MOCs there. It never becomes the editor of a human's prose.
 
 ## Append-only inside existing MOCs
 
@@ -20,7 +20,7 @@ of *new* MOCs there. It never becomes the editor of a human's prose.
 
 ## Marker-Tag-Politik
 
-- Add the `MOC` tag to any file in `00 Maps of Content/` that lacks it.
+- MOCs are identified by the `MOC` tag only (there is no MOC folder since restructure 2027 Step 11).
 - **Never remove `Übersicht`** from a file that has it, even though the registry treats
   `Übersicht` as absorbed by `MOC`. It may be referenced by a `.base` view or simply be a human
   habit — removing an existing tag is a destructive change with no upside here.
@@ -28,8 +28,7 @@ of *new* MOCs there. It never becomes the editor of a human's prose.
 
 ## Never move, never rename
 
-Some `MOC`-tagged notes live outside `00 Maps of Content/`, and some notes linked from
-`00 - Index.md` live in `04 Permanent/` rather than the MOC folder. Leave every one of them where
+Some notes linked from `00 - Index.md` are not tagged `MOC`. Leave every one of them as
 it is — report them as items for the human to decide on, never move or rename a file. The same
 goes for any filename you notice is misspelled: report it, never fix it.
 
@@ -62,7 +61,7 @@ All of the following must hold:
 
 ## New-MOC template
 
-Path: `00 Maps of Content/<Deutscher Titel>.md`
+Path: `Notes/<Deutscher Titel>.md` (with tag `MOC`)
 
 ```markdown
 ---

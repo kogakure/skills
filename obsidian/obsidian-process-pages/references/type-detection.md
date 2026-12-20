@@ -27,7 +27,7 @@ Otherwise classify as **Note** — including when the body *contains* a blockquo
 contains a bulleted analysis is a **Note** (a permanent note *about* the book), not a
 **Book** resource record. Only classify as `type: Book` when the note itself is the book's
 resource record (has/should have book metadata: authors, published year, pages, genres) —
-this essentially never happens in `pages/`, since Book records live in `03 Resources/Bücher/`.
+this essentially never happens in `pages/`, since Book records live in `References/`.
 When genuinely unsure whether a note is a study-note-about-X vs a resource-record-for-X → `❓`.
 
 ## Other resource types (rare in `pages/`, check only if Note/Quote clearly don't fit)
@@ -44,7 +44,7 @@ When genuinely unsure whether a note is a study-note-about-X vs a resource-recor
 
 If a note's body is essentially a list of `[[wikilinks]]` or `[text](url)` links with little
 or no original prose (a hub/index), don't guess a type — tag `❓` and skip. These need manual
-judgment on whether they belong in `00 Maps of Content/` or should be merged elsewhere.
+judgment on whether they should become a MOC (tag `MOC`, in `Notes/`) or be merged elsewhere.
 
 ## When to mark `UNSURE` (→ `❓` + skip)
 

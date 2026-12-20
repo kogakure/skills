@@ -310,7 +310,7 @@ why `Write` and `Edit` are absent from `allowed-tools`.
 
 `project_dir()` additionally rejects project names containing `..` or a path separator and
 asserts the parent chain equals `<vault>/01 Projects/Linear`. A Linear project named
-`../../04 Permanent` cannot escape.
+`../../Notes` cannot escape.
 
 Writes are atomic: into `.<name>.tmp` in the **same** directory, then `os.replace`. The leading
 dot keeps Obsidian from indexing the temporary file.
