@@ -21,7 +21,7 @@ and the Person notes (`type: Person`) in `References/`. Literature notes are in 
 | Excluded | Reason |
 | --- | --- |
 | `pages/` | owned by `obsidian-process-pages` — two skills must never contend for one folder |
-| `06 Daily/` | journal entries; categorising a diary entry is noise, and it's owned by the daily/weekly skills |
+| `06 Daily/`, `Daily/` | journal entries; categorising a diary entry is noise, and it's owned by the daily/weekly skills |
 | `Meta/`, `Templates/`, tag `archived` | system files / frozen (archived notes live flat in `Notes/` since restructure 2027 Step 12) |
 | quotes in `References/` (`type: Quote`) | excluded unless `--include-quotes`: quotes already carry `Zitat`, and their topical home is arguably their source note; including ~2,000 of them by default would swamp every category count |
 | `Clippings/` | raw web captures, not the user's own thinking |

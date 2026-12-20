@@ -1,6 +1,6 @@
 ---
 name: obsidian-weekly-summary
-description: 'Summarize the current week from the Obsidian Zettelkasten daily notes. Reads all daily notes for the current calendar week (Monday through today) from the 06 Daily/ folder and produces a structured German-language summary of the most important things done: completed tasks, sport, learning, social events, media consumed, and highlights. Use whenever the user asks for a weekly review, weekly summary, "was habe ich diese Woche gemacht", "Wochenrückblick", "weekly recap", or wants to see what happened this week.'
+description: 'Summarize the current week from the Obsidian Zettelkasten daily notes. Reads all daily notes for the current calendar week (Monday through today) from the Daily/ folder (older dates from 06 Daily/) and produces a structured German-language summary of the most important things done: completed tasks, sport, learning, social events, media consumed, and highlights. Use whenever the user asks for a weekly review, weekly summary, "was habe ich diese Woche gemacht", "Wochenrückblick", "weekly recap", or wants to see what happened this week.'
 allowed-tools: Bash(ls*), Read
 ---
 
@@ -19,11 +19,16 @@ today = date.today()
 monday = today - timedelta(days=today.weekday())
 days = [monday + timedelta(days=i) for i in range((today - monday).days + 1)]
 for d in days:
-    print(d.strftime('%Y%m%d'), d.strftime('%A'))
+    print(d.isoformat(), d.strftime('%Y%m%d'), d.strftime('%A'))
+y, w, _ = today.isocalendar()
+print(f'week: {y}-W{w:02d}')
 "
 ```
 
-The vault path for daily notes: `~/Code/personal/obsidian/zettelkasten/06 Daily/<YYYY>/<YYYYMMDD>.md`
+Daily notes live in `~/Code/personal/obsidian/zettelkasten/Daily/<YYYY-MM-DD>.md` (from 2027-01-01).
+Older dates are still at `06 Daily/<YYYY>/<YYYYMMDD>.md` until they are renamed, so for each date
+try `Daily/` first and fall back to `06 Daily/`. One week can span both: the week that contains
+2027-01-01 is ISO `2026-W53` (2026-12-28 to 2027-01-03).
 
 ## Step 2: Read each note that exists
 
@@ -103,12 +108,12 @@ Omit any section that has no entries. Keep bullets concise — one line per item
 
 If the week has only 1–2 days (e.g., it's Monday or Tuesday), note this naturally: "Die Woche hat gerade erst begonnen."
 
-Write this weekly review into a file in `~/Code/personal/obsidian/zettelkasten/06 Daily/Wochenrückblick/<YYYY>-W<WW>.md` (e.g. `2026-W21.md`). Use zero-padded week number.
+Write this weekly review into the weekly note `~/Code/personal/obsidian/zettelkasten/Daily/<GGGG>-W<WW>.md` (e.g. `2027-W01.md`). Use the ISO week-year and zero-padded ISO week printed in Step 1 (format `GGGG-[W]WW`): the week of 2027-01-01 is `2026-W53.md`, not `2027-W00`.
 
-If the file does not exist, create it from the `Weekly Template` via:
+If the file does not exist, create it from the `Weekly Note Template` via:
 
 ```bash
-obsidian create path="06 Daily/Wochenrückblick/2026-W21.md" template="Weekly Template"
+obsidian create path="Daily/2027-W01.md" template="Weekly Note Template"
 ```
 
 Then append the content (h2 headline + h3 sections) to the file. If the file already exists, update it with the new sections.

@@ -1,12 +1,12 @@
 ---
 name: obsidian-vault-add
-description: Add a new book, podcast, TV show, movie, person, country, or city to the Obsidian Zettelkasten vault. Creates the resource note from a template, fills in metadata from the web, downloads cover art, updates today's daily note (media only), and re-indexes qmd. Use when the user says "add book", "add podcast", "add show", "add movie", "add person", "add country", "add city", or wants to log media, people, or places in their vault.
+description: Add a new book, podcast, TV show, movie, person, country, or city to the Obsidian Zettelkasten vault. Creates the resource note from a template, fills in metadata from the web, downloads cover art, and re-indexes qmd. Does not write to the daily note: a new note shows up in that day's `Daily.base` through its `created` date. Use when the user says "add book", "add podcast", "add show", "add movie", "add person", "add country", "add city", or wants to log media, people, or places in their vault.
 allowed-tools: Bash(obsidian*), Bash(python3*), Bash(qmd*), Bash(ls*), Bash(wc*), Bash(mkdir*), WebSearch, Read, Edit, Write
 ---
 
 # obsidian-vault-add
 
-Add a new resource (book, podcast, TV show, movie, person, country, or city) to the vault: create the note, download a photo/cover, update today's daily note (media only), and re-index.
+Add a new resource (book, podcast, TV show, movie, person, country, or city) to the vault: create the note, download a photo/cover, and re-index. Nothing is appended to the daily note.
 
 ## Argument parsing
 
@@ -248,26 +248,7 @@ Also add the new entry to the appropriate download script so future re-runs incl
 
 Countries, cities, and persons have no dedicated download script — skip this step for those types.
 
-### 8. Update today's daily note
-
-**Skip this step for `person`, `country`, and `city`** — they are reference notes, not media being consumed.
-
-For media types, append to today's daily note using the correct emoji and wikilink format:
-
-| Type    | Format                                     |
-| ------- | ------------------------------------------ |
-| book    | `📚 [[<title>]] angefangen zu lesen (0 %)` |
-| podcast | `🎙️ [[<title>]]: <episode/topic if known>` |
-| show    | `📺 [[<title>]] <season>.<episode>`        |
-| movie   | `🎬 [[<title>]]`                           |
-
-```bash
-obsidian daily:append content="<entry>" 2>/dev/null | grep -Ev "^(20[0-9]{2}-|Your Obsidian)"
-```
-
-If the user provided season/episode or episode title in the arguments, use it; otherwise use a sensible placeholder or ask.
-
-### 9. Re-index qmd
+### 8. Re-index qmd
 
 ```bash
 qmd update && qmd embed
@@ -275,19 +256,17 @@ qmd update && qmd embed
 
 Run this after the note is created and finalized so it's immediately searchable.
 
-### 10. Report to user
+### 9. Report to user
 
 Summarize what was done:
 
 - Note path created
 - Metadata filled (list key fields)
 - Cover art status (saved path or skip reason)
-- Daily note entry added
 - qmd indexed
 
 ## Error handling
 
 - If note creation fails, check if the path already exists
 - If cover download returns a tiny image (< 5 KB), skip it and warn the user
-- If `obsidian daily:append` fails, tell the user the entry to add manually
 - If `qmd embed` takes too long, run it in the background with `run_in_background: true`
