@@ -53,7 +53,7 @@ The vault is indexed one collection per folder. Sizes are indicative, not exact.
 | `philosophy`       | `03 Resources/Philosophie`     | Philosophical source texts                                  |     1 |
 | `neovim`           | `03 Resources/Neovim`          | Neovim configuration and shortcuts                          |     1 |
 
-Not indexed, so never searchable: `99 Meta/` (templates, scripts, the category registry) and
+Not indexed, so never searchable: `Meta/` (scripts, the tag registry), `Templates/` and
 `pages/`. Read those with `Read` when you need them.
 
 `03 Resources/Städte`, `Orte` and `Reisen` are configured but hold no notes yet, so no `cities`,
