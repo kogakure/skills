@@ -4,7 +4,7 @@
 
 The **only** strings this skill may write into a note's `tags:` are:
 
-1. A value from the registry's `Tag` column (`99 Meta/Kategorien.md`, `## Kategorien`), and
+1. A value from the registry's `Tag` column (`Meta/Tag Registry.md`, `## Kategorien`), and
 2. `🔗` (the processed marker, on every note the skill finishes), and
 3. `🤖` (only on files the AI *created* — a new MOC or the registry itself, never on an ordinary
    note).

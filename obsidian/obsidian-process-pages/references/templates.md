@@ -1,6 +1,6 @@
 # Templates & destination folders
 
-Source of truth: `99 Meta/templates/` in the vault. Only `Daily Template.md` uses
+Source of truth: `Templates/Archive/` in the vault. Only `Daily Template.md` uses
 Templater syntax — every template below has **static** frontmatter. Field order matters:
 rebuild frontmatter in exactly this order, keeping any extra pre-existing fields (aliases,
 tags, related, urls values) but dropping fields not in the template.

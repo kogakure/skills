@@ -168,9 +168,9 @@ compares against what the run actually left on disk.
 ## Journal and undo
 
 Format, one file per run, following the existing precedent
-`99 Meta/references/obsidian-process-pages-2026-07-16-700.json`:
+`Meta/references/obsidian-process-pages-2026-07-16-700.json`:
 
-`99 Meta/references/connect-notes-<YYYY-MM-DD>-<HHMM>.json`
+`Meta/references/connect-notes-<YYYY-MM-DD>-<HHMM>.json`
 
 ```json
 {

@@ -86,7 +86,7 @@ reference:
 ```
 
 - `type: Note` — deliberate, not `type: MOC`. **All 130 existing MOCs use `type: Note`**, and
-  `99 Meta/bases/Maps of Content.base` filters on `file.tags.contains("MOC")`; inventing a new
+  `Templates/Bases/Maps of Content.base` filters on `file.tags.contains("MOC")`; inventing a new
   type would silently break that view and be inconsistent with every MOC already in the vault.
 - `tags:` = `🤖` (this file was AI-created) + `MOC` + the category's own `Tag` value, so the MOC
   is discoverable both as a MOC and under its own topic.
