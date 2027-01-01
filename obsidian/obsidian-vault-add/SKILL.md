@@ -1,6 +1,6 @@
 ---
 name: obsidian-vault-add
-description: Add a new book, podcast, TV show, movie, person, country, or city to the Obsidian Zettelkasten vault. Creates the resource note from a template, fills in metadata from the web, downloads cover art, and re-indexes qmd. Does not write to the daily note: a new note shows up in that day's `Daily.base` through its `created` date. Use when the user says "add book", "add podcast", "add show", "add movie", "add person", "add country", "add city", or wants to log media, people, or places in their vault.
+description: 'Add a new book, podcast, TV show, movie, person, country, or city to the Obsidian Zettelkasten vault. Creates the resource note from a template, fills in metadata from the web, downloads cover art, and re-indexes qmd. Does not write to the daily note: a new note shows up in that day''s `Daily.base` through its `created` date. Use when the user says "add book", "add podcast", "add show", "add movie", "add person", "add country", "add city", or wants to log media, people, or places in their vault.'
 allowed-tools: Bash(obsidian*), Bash(python3*), Bash(qmd*), Bash(ls*), Bash(wc*), Bash(mkdir*), WebSearch, Read, Edit, Write
 ---
 
