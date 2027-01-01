@@ -59,15 +59,23 @@ If the note already exists, inform the user and stop (unless they want to update
 
 ### 4. Create note from template
 
-| Type    | Path                               | Template           |
-| ------- | ---------------------------------- | ------------------ |
-| book    | `References/<title>.md`   | `Book Template`    |
-| podcast | `References/<title>.md` | `Podcast Template` |
-| show    | `References/<title>.md`   | `TV Show Template` |
-| movie   | `References/<title>.md`    | `Movie Template`   |
-| person  | `References/<title>.md` | `Person Template`  |
-| country | `References/<title>.md`   | `Country`          |
-| city    | `References/<title>.md`   | `City`             |
+| Type    | Path                    | Template           | `categories` / `type` the template sets      |
+| ------- | ----------------------- | ------------------ | -------------------------------------------- |
+| book    | `References/<title>.md` | `Book Template`    | `[[Books]]`                                  |
+| podcast | `References/<title>.md` | `Podcast Template` | `[[Podcasts]]`                               |
+| show    | `References/<title>.md` | `Show Template`    | `[[Shows]]`                                  |
+| movie   | `References/<title>.md` | `Movie Template`   | `[[Movies]]`                                 |
+| person  | `References/<title>.md` | `People Template`  | `[[People]]`, `type` empty (sub-kind)        |
+| country | `References/<title>.md` | `Place Template`   | `[[Places]]`; set `type: ["[[Countries]]"]`  |
+| city    | `References/<title>.md` | `City Template`    | `[[Places]]`, `type: [[Cities]]`             |
+
+These are the current templates in the vault's `Templates/` folder. Never use a template from
+`Templates/Archive/` (`TV Show Template`, `Person Template`, `Country Template`, …): they write
+the old category values of `type` (`type: Book`, `type: Person`, …), which the vault removed in
+restructure 2027 Step 17. `type` now only holds a sub-kind such as `[[Podcasters]]` or
+`[[Cities]]`: never write a category name into it. For a person, fill `type` only with a
+sub-kind link the user names or that is obvious (e.g. `[[Authors]]`, `[[Actors]]`,
+`[[Directors]]`, `[[Musicians]]`), otherwise leave it empty.
 
 ```bash
 obsidian create path="<path>" template="<Template>" 2>/dev/null | grep -Ev "^(20[0-9]{2}-|Your Obsidian)"
@@ -84,19 +92,24 @@ Edit the note file directly (Read then Edit) — do NOT use `obsidian property:s
 - Keep any fields already filled in; only add/update empty fields
 - Keep all existing body content (sections, lists, notes)
 
-**Book frontmatter fields**: `aliases`, `tags: [Buch]`, `cover`, `url`, `published` (YYYY-MM-DD), `author` (list), `genre` (list), `rating`, `pages`
+Keep the template's keys in the template's order, including `categories` (and `type` where the
+template has it); add `aliases` when there are any. Fill:
 
-**Podcast frontmatter fields**: `aliases`, `tags: [Podcast]`, `cover`, `url`, `host` (list), `guests`, `genre` (list), `language`, `rating`, `status`, `start`, `end`, `episodes`
+**Book**: `author` (list), `cover`, `genre` (list), `pages`, `isbn`, `year`, `rating`, `url`. The template's `tags: [to-read]` stays.
 
-**TV show frontmatter fields**: `aliases`, `tags: [Serie]`, `cover`, `url`, `cast` (list), `genre` (list), `rating`, `imdb-rating`, `network`, `seasons`, `episodes`
+**Podcast**: `cover`, `host` (list), `genre` (list), `rating`, `status`, `url`
 
-**Movie frontmatter fields**: `aliases`, `tags: [Film]`, `cover`, `url`, `director` (list), `cast` (list), `genre` (list), `rating`, `imdb-rating`, `year`
+**Show**: `cover`, `genre` (list), `director` (list), `cast` (list), `start`, `end`, `year`, `rating`, `imdbId`, `url`
 
-**Country frontmatter fields**: `aliases`, `tags: [Land]`, `cover`, `url`, `capital`, `continent`, `language` (list), `currency`, `visited`, `rating`, `cities` (list of wikilinks to known city notes)
+**Movie**: `cover`, `genre` (list), `director` (list), `cast` (list), `runtime`, `year`, `rating`, `imdbId`, `url`
 
-**Person frontmatter fields**: `aliases` (other names, pen names, maiden names), `tags` (Mann/Frau, nationality country, domain tags like Schriftsteller/Philosoph/etc.), `cover`, `url`, `related`, `birthday` (YYYY-MM-DD), `death` (YYYY-MM-DD or empty), `location`, `quotes` (list of wikilinks), `books` (list of wikilinks to vault book notes), `articles`, `podcasts`, `videos`
+**Person**: `aliases` (other names, pen names, maiden names), `tags` (Mann/Frau, nationality country, domain tags like Schriftsteller/Philosoph/etc.), `type` (sub-kind, see above), `birthday` (YYYY-MM-DD), `death` (YYYY-MM-DD or empty), `location` (list), `organization` (list), `cover`, `url`
 
-**City frontmatter fields**: `aliases`, `tags: [Stadt]`, `cover`, `url`, `country` (wikilink), `region`, `language` (list), `visited`, `rating`
+**Country**: `type: ["[[Countries]]"]`, `location` (list, e.g. the continent), `coordinates`, `cover`, `url`
+
+**City**: `location` (list, wikilink to the country), `coordinates`, `cover`, `url`
+
+Do not add the old kind tags (`Buch`, `Podcast`, `Serie`, `Film`, `Land`, `Stadt`): the category carries the kind now.
 
 **YAML quoting rule**: Any frontmatter value that contains a colon must be wrapped in double quotes — including titles, descriptions, aliases, and all string fields. Example: `title: "Book: Subtitle"`, `aliases: ["Book: Subtitle"]`.
 

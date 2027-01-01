@@ -65,7 +65,6 @@ Path: `Notes/<Deutscher Titel>.md` (with tag `MOC`)
 
 ```markdown
 ---
-type: Note
 created: <YYYY-MM-DDTHH:MM>
 updated: <YYYY-MM-DDTHH:MM>
 aliases:
@@ -85,9 +84,9 @@ reference:
 - [[<Notiz 3>]]
 ```
 
-- `type: Note` — deliberate, not `type: MOC`. **All 130 existing MOCs use `type: Note`**, and
-  `Templates/Bases/Maps of Content.base` filters on `file.tags.contains("MOC")`; inventing a new
-  type would silently break that view and be inconsistent with every MOC already in the vault.
+- No `type` and no `categories` — deliberate. Since restructure 2027 Step 17, `type` only holds a
+  sub-kind, and MOCs carry no category: they are found by the tag `MOC`
+  (`Templates/Bases/Maps of Content.base` filters on `file.tags.contains("MOC")`).
 - `tags:` = `🤖` (this file was AI-created) + `MOC` + the category's own `Tag` value, so the MOC
   is discoverable both as a MOC and under its own topic.
 - `aliases:` carries the English equivalent term — the escape hatch for the German-only rule.
