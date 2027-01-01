@@ -130,22 +130,25 @@ roughly 200 characters. Strip wikilink brackets, blockquote markers, and footnot
 ### 3. Find neighbours
 
 ```bash
-qmd search "<Query>" -c permanent -c moc -c areas -c literature-notes -c books -c people -n 12
+qmd search "<Query>" -c notes -c references -n 20
 ```
 
 (or `qmd vsearch` instead, only if the preflight showed `Pending == 0`). The vault is indexed one
-collection per folder; `obsidian-search-vault` documents the full table. Repeat `-c` per
+collection per top-level folder; `obsidian-search-vault` documents the table. Repeat `-c` per
 collection — a comma-separated list fails with `Collection not found`.
 
-Scoping to these six is most of step 4 done in advance: `daily`, `quotes` and the meta folders
-are simply not searched. If `qmd` answers `Collection not found`, the index on this machine is
-still the old single `zettelkasten` collection — tell the user and fall back to an unscoped
-`qmd search "<Query>" -n 12` for this run.
+Scoping to these two leaves out `daily`, `categories`, `clippings` and the unindexed meta folders.
+`references` also holds the ~2,000 quotes and the other kinds, which is why this asks for 20 hits:
+step 4 keeps only people and books from it. If `qmd` answers `Collection not found`, the index on
+this machine predates the flat folders (the old per-folder set or the single `zettelkasten`
+collection) — tell the user, don't re-register anything, and fall back to an unscoped
+`qmd search "<Query>" -n 20` for this run.
 
 ### 4. Filter candidates
 
 Drop, in order: the note itself · anything already in its `related:` · anything under
-`Daily/`, `Meta/`, `Templates/`, or `pages/` · anything tagged `🔒` · any title that is a duplicated
+`Daily/`, `Meta/`, `Templates/`, or `pages/` · anything in `References/` whose `categories` is not
+`[[People]]` or `[[Books]]` (quotes, shows, podcasts … were never neighbour candidates) · anything tagged `🔒` · any title that is a duplicated
 basename (list in `references/kandidaten-auswahl.md` — resolution is undefined for these). Keep
 at most 8.
 
