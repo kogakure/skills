@@ -1,6 +1,6 @@
 ---
 name: obsidian-weekly-summary
-description: 'Summarize the current week from the Obsidian Zettelkasten daily notes. Reads all daily notes for the current calendar week (Monday through today) from the Daily/ folder (older dates from 06 Daily/) and produces a structured German-language summary of the most important things done: completed tasks, sport, learning, social events, media consumed, and highlights. Use whenever the user asks for a weekly review, weekly summary, "was habe ich diese Woche gemacht", "Wochenrückblick", "weekly recap", or wants to see what happened this week.'
+description: 'Summarize the current week from the Obsidian Zettelkasten daily notes. Reads all daily notes for the current calendar week (Monday through today) from the Daily/ folder and produces a structured German-language summary of the most important things done: completed tasks, sport, learning, social events, media consumed, and highlights. Use whenever the user asks for a weekly review, weekly summary, "was habe ich diese Woche gemacht", "Wochenrückblick", "weekly recap", or wants to see what happened this week.'
 allowed-tools: Bash(ls*), Read
 ---
 
@@ -19,16 +19,13 @@ today = date.today()
 monday = today - timedelta(days=today.weekday())
 days = [monday + timedelta(days=i) for i in range((today - monday).days + 1)]
 for d in days:
-    print(d.isoformat(), d.strftime('%Y%m%d'), d.strftime('%A'))
+    print(d.isoformat(), d.strftime('%A'))
 y, w, _ = today.isocalendar()
 print(f'week: {y}-W{w:02d}')
 "
 ```
 
-Daily notes live in `~/Code/personal/obsidian/zettelkasten/Daily/<YYYY-MM-DD>.md` (from 2027-01-01).
-Older dates are still at `06 Daily/<YYYY>/<YYYYMMDD>.md` until they are renamed, so for each date
-try `Daily/` first and fall back to `06 Daily/`. One week can span both: the week that contains
-2027-01-01 is ISO `2026-W53` (2026-12-28 to 2027-01-03).
+Daily notes live in `~/Code/personal/obsidian/zettelkasten/Daily/<YYYY-MM-DD>.md`.
 
 ## Step 2: Read each note that exists
 
