@@ -52,14 +52,14 @@ Arguments: `<N> [--mode notes|moc|index|all] [--dry-run] [--scope core|wide] [--
   diffs — print the full report, but write **nothing**: no note, no registry, no journal file.
   Recommend this for a user's first run of each mode.
 - `--scope` (default **wide**, only for `--mode notes`): `wide` = `Notes/`
-  (including former projects and areas) and Person notes in `References/`. `core` =
+  (including former projects and areas) and people notes (`categories: [[People]]`) in `References/`. `core` =
   `Notes/` only. See `references/kandidaten-auswahl.md` for the full exclusion list and why.
 - `--seed` (default: current `YYYYMMDDHHMM`, always printed): seeds the random batch selection.
   This is a **provenance record for the report, not a reproducibility guarantee** — replaying the
   same seed after a live run draws a different batch, because processed notes leave the pool.
 - `--pure-random`: sample uniformly over the whole eligible pool instead of the default
   gaps-first strategy (untagged/unlinked notes first, see `references/kandidaten-auswahl.md`).
-- `--include-quotes`: include the quotes in `References/` (`type: Quote`) in the `--mode notes` pool. Off by default —
+- `--include-quotes`: include the quotes in `References/` (`categories: [[Quotes]]`) in the `--mode notes` pool. Off by default —
   see the exclusion table in `references/kandidaten-auswahl.md` for why.
 
 Examples: `Vernetze 10 Notizen`, `connect notes --dry-run`, `Pflege die MOCs --mode moc`,
@@ -105,8 +105,8 @@ Every run (any mode) refreshes the registry's derived counts and appends newly o
 
 Read `references/kandidaten-auswahl.md` for the exact selector, the full exclusion list with
 reasons, and the idempotence argument. Summary: the pool is every note under the scope's folders
-minus anything tagged `🔒`, `❓`, `🤖`, `🔗`, `MOC`, or `Übersicht`, minus `type: Daily
-Note`/`Quote`/`Outline`, minus unparseable frontmatter, minus `pages/`, `Daily/`, `Meta/`, `Templates/`,
+minus anything tagged `🔒`, `❓`, `🤖`, `🔗`, `MOC`, or `Übersicht`, minus notes with `categories`
+`[[Journal]]` or `[[Quotes]]`, a `daily`/`weekly`/`monthly`/`yearly` tag or `status: [[Outline]]`, minus unparseable frontmatter, minus `pages/`, `Daily/`, `Meta/`, `Templates/`,
 notes tagged `archived`, and (unless `--include-quotes`) the quotes in `References/`.
 
 `🔗` is the processed marker — a note that gets it is permanently out of the pool. This is what

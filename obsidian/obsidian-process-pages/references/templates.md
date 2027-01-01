@@ -1,122 +1,63 @@
 # Templates & destination folders
 
-Source of truth: `Templates/Archive/` in the vault. Only `Daily Template.md` uses
-Templater syntax — every template below has **static** frontmatter. Field order matters:
-rebuild frontmatter in exactly this order, keeping any extra pre-existing fields (aliases,
-tags, related, url values) but dropping fields not in the template.
+Source of truth: the current templates in the vault's `Templates/` folder (`Templates/<Name>
+Template.md`, restructure 2027). **Never** use `Templates/Archive/`: those templates write the
+old category values of `type` (`type: Note`, `type: Quote`, …), which the vault removed in
+Step 17. Before the first note of a batch, read the frontmatter of each template you need,
+because the owner edits them and this file only names them.
 
 Always: preserve `created` verbatim as found. Set `updated` to now (`YYYY-MM-DDTHH:MM`).
 
-## Note → `Notes/`
+## Category → template → folder
 
-```
-type, created, updated, aliases, tags, url, related, author, source, year, reference
-```
+| Classified as   | `categories`                        | Template (`Templates/`)                                                  | Folder        |
+| --------------- | ----------------------------------- | ------------------------------------------------------------------------ | ------------- |
+| Note            | none (plain note)                   | `Note Template`                                                          | `Notes/`      |
+| Quote           | `[[Quotes]]`                        | `Quote Template`                                                         | `References/` |
+| Literature note | `[[Literature notes]]`              | `Literature Note Template`                                               | `Notes/`      |
+| Book            | `[[Books]]`                         | `Book Template`                                                          | `References/` |
+| Movie           | `[[Movies]]`                        | `Movie Template`                                                         | `References/` |
+| Show (TV)       | `[[Shows]]`                         | `Show Template`                                                          | `References/` |
+| Person          | `[[People]]`                        | `People Template` (or `Author`/`Actor`/`Director`/`Musician Template`)   | `References/` |
+| Podcast         | `[[Podcasts]]`                      | `Podcast Template`                                                       | `References/` |
+| Country         | `[[Places]]`, `type: [[Countries]]` | `Place Template`                                                         | `References/` |
+| City            | `[[Places]]`, `type: [[Cities]]`    | `City Template`                                                          | `References/` |
+| Place           | `[[Places]]`                        | `Place Template`                                                         | `References/` |
+| Company         | `[[Companies]]`                     | `Company Template`                                                       | `References/` |
+| Product         | `[[Products]]`                      | `Product Template`                                                       | `References/` |
+| Lyrics          | `[[Lyrics]]`                        | `Lyrics Template`                                                        | `References/` |
+| Prompt          | `[[Prompts]]`                       | `Prompt Template`                                                        | `References/` |
 
-## Quote → `References/`
+A trip, or any other kind without a template in `Templates/` → `❓` and skip.
 
-```
-type, created, updated, aliases, tags (- Zitat), url, related, author, publication,
-source, published, language, position, year, reference
-```
+## Field order
 
-## Book → `References/`
+1. The template's keys, in the template's order (`categories` comes first in every template).
+   Fill `categories` with the value from the table; a plain Note keeps `categories: []`.
+2. Then, if the note already has a value for them or footnote parsing produced one, and the
+   template has not placed them yet, in this order: `aliases`, `tags`, `url`, `related`,
+   `author`, `source`, `publication`, `published`, `year`, `language`, `position`,
+   `reference`, `topics`.
+3. Drop every other field.
 
-```
-type, created, updated, aliases, tags (- Buch), cover, url, published, author,
-genre, rating, pages, reference
-```
+## `type` is only a sub-kind
 
-## Movie → `References/`
+Since Step 17, `type` holds a sub-kind link such as `[[Podcasters]]`, `[[Cities]]` or
+`[[Countries]]`, never a category name. So:
 
-```
-type, created, updated, aliases, reference, tags (- Film), cover, url, year,
-director, cast, genre, rating, imdb-rating
-```
+- Remove an old category value (`Note`, `Quote`, `Book`, `Person`, `TV Show`, `Daily Note`, …)
+  wherever you find it. Never write one.
+- Write `type` only when the template has it: take the template's fixed value (e.g.
+  `City Template` → `[[Cities]]`, `Author Template` → `[[Authors]]`), keep an existing
+  sub-kind link, or leave it empty.
 
-## TV Show → `References/`
+## Tags
 
-```
-type, created, updated, aliases, reference, tags (- TV-Show), url, related, cover,
-director, cast, genre, rating, imdb-rating, network, start, end, seasons, episodes
-```
+Keep existing tags. Do not add the old kind tags (`Zitat`, `Buch`, `Film`, `TV-Show`, …): the
+category carries the kind, and `Meta/Tag Registry.md` lists them under `## Keine Kategorien`,
+which the AI never adds to a note.
 
-## Person → `References/`
-
-```
-type, created, updated, aliases, tags, cover, url, related, birthday, death,
-location, quotes, books, articles, podcasts, videos
-```
-
-## Podcast → `References/`
-
-```
-type, created, updated, aliases, reference, tags, cover, url, host, guests,
-genre, language, rating, status, start, end, episodes
-```
-
-## Country → `References/`
-
-```
-type, created, updated, aliases, tags (- Land), url, related, capital, continent,
-language, currency, cover, visited, rating, cities
-```
-
-## City → `References/`
-
-```
-type, created, updated, aliases, tags (- Stadt), url, related, country, region,
-language, cover, visited, rating
-```
-
-## Place → `References/`
-
-```
-type, created, updated, aliases, tags (- Ort), url, related, visited, cover,
-city, country, category, address, location, rating
-```
-
-## Company → `References/`
-
-```
-type, created, updated, aliases, tags, url, related, cover, category, rating,
-visited, place, address, zip, city, location, telephone, email
-```
-
-## Product → `References/`
-
-```
-type, created, updated, aliases, tags, cover, url, related, manufacturer, product,
-date of acquisition, abolition date, price, rating
-```
-
-## Lyrics → `References/`
-
-```
-type, created, updated, aliases, tags (- Lyrics), url, related, author, album,
-year, language, song, reference
-```
-
-## Prompt → `References/`
-
-```
-type, created, updated, aliases, tags (- Prompt), url, related, author, source,
-model, version, purpose, use case
-```
-
-## Trip → `References/`
-
-```
-type, created, updated, aliases, tags (- Reise), url, related, cover, start,
-end, country, cities, places, companions, rating
-```
-
-## Literature Note → `Notes/`
-
-```
-type, created, updated, aliases, tags, url, related, author, publication,
-source, reference, completed
-```
+## Literature note body
 
 Body starts with `## Zusammenfassung` and `## Notizen` headers if not already present —
 but do not fabricate content, only keep what exists.

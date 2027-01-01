@@ -22,7 +22,7 @@
     {
       "id": 4,
       "prompt": "Pflege die MOCs.",
-      "expected_output": "Runs --mode moc: reads references/moc-modus.md, only appends new links to existing MOCs under a matching heading or ## Unsortiert (never deleting/reordering/rewriting existing lines or prose), adds the MOC tag where missing without removing Übersicht, creates at most 3 new MOCs (type: Note, tags 🤖+MOC+category tag, German title with English alias, flat wikilink body) only for registry rows with an empty MOC column and >=12 notes, never moves or renames any file, and reports MOCs with prose left untouched for human review.",
+      "expected_output": "Runs --mode moc: reads references/moc-modus.md, only appends new links to existing MOCs under a matching heading or ## Unsortiert (never deleting/reordering/rewriting existing lines or prose), adds the MOC tag where missing without removing Übersicht, creates at most 3 new MOCs (no type or categories, tags 🤖+MOC+category tag, German title with English alias, flat wikilink body) only for registry rows with an empty MOC column and >=12 notes, never moves or renames any file, and reports MOCs with prose left untouched for human review.",
       "files": []
     },
     {

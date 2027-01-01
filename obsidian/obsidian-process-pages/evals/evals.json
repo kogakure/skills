@@ -10,7 +10,7 @@
     {
       "id": 2,
       "prompt": "Process 10 pages --dry-run",
-      "expected_output": "Runs the full detection and transform-planning logic for 10 notes but makes no edits and no file moves; reports planned type, planned frontmatter changes, and planned destination for each note.",
+      "expected_output": "Runs the full detection and transform-planning logic for 10 notes but makes no edits and no file moves; reports planned category, planned frontmatter changes, and planned destination for each note.",
       "files": []
     },
     {

@@ -2,8 +2,8 @@
 name: obsidian-process-pages
 description: >
   Batch-clean and sort old unsorted notes in the pages/ folder of the Obsidian
-  Zettelkasten vault: classify each note's type (Note, Quote, Book, Person, etc.),
-  rebuild frontmatter in the correct template field order, strip inline footnotes
+  Zettelkasten vault: classify each note into a 2027 category (plain Note, Quotes, Books, People, etc.),
+  rebuild frontmatter in the field order of the current template in Templates/, strip inline footnotes
   into structured fields (author, year, source, publication, published, url,
   reference), run prettier, and move the note to its target folder. Trigger on
   "process N notes", "process N pages", "clean up pages", "sort old notes", or any
@@ -64,7 +64,7 @@ Process one note fully before starting the next. For each file in the batch:
 
 Read the full note (frontmatter + body).
 
-### 2. Detect type
+### 2. Detect the category
 
 Default assumption: **Note** or **Quote** — these cover nearly the whole backlog. Full
 heuristics (including the rarer resource types and the MOC/index trap) are in
@@ -93,7 +93,7 @@ guess — treat this note as ambiguous (❓ + skip).
 
 ### 3b. Quote attribution line (independent of footnotes)
 
-For every note classified `type: Quote`, `author` **must** end up populated — this holds
+For every note classified as a Quote (`categories: [[Quotes]]`), `author` **must** end up populated — this holds
 whether or not the note has a footnote. Most quotes carry their real citation in the
 attribution line right under the blockquote, not in a footnote:
 
@@ -136,23 +136,26 @@ blockquote's attribution line — it's very rarely actually missing.
 
 ### 4. Rebuild frontmatter
 
-Using the type resolved in step 2, rebuild the frontmatter in the **exact field order** of
-that type's template (`references/templates.md` has every type's field order and destination
-folder). Rules:
+Using the category resolved in step 2, rebuild the frontmatter in the **exact field order** of
+its current template in `Templates/` (`references/templates.md` names the template and the
+destination folder for every category and has the field-order rule). Rules:
+
+- Set `categories` from `references/templates.md`. `type` is only a sub-kind (e.g.
+  `[[Cities]]`): remove an old category value such as `type: Note` or `type: Quote`, and never
+  write one. Never use a template from `Templates/Archive/`.
 
 - Preserve `created` exactly as it currently appears (don't reformat date-only vs datetime).
 - Set `updated` to the current datetime (`YYYY-MM-DDTHH:MM`) — every processed note gets a
   fresh `updated`, even if it already had one.
 - Keep existing `aliases`, `tags`, `related`, `url` values; merge in anything newly extracted
   from footnotes (don't discard existing entries).
-- Keep the type's mandated tag if the template specifies one (e.g. Quote → `Zitat`, Book →
-  `Buch`). If reclassifying a `Zitat`-tagged Note into `type: Quote`, keep the `Zitat` tag and
-  switch to the Quote field order.
+- Keep existing tags, including a `Zitat` tag on a note that becomes a Quote, but never add the
+  old kind tags (`Zitat`, `Buch`, …) — the category carries the kind.
 - Map footnote-extracted data per `references/footnote-parsing.md`: `author` as
   `[[Wikilink]]` list, `source` as a plain string (never wikilinked), `year`, `publication`
   as `[[Wikilink]]` (Quote/Literature Note only, best-effort), `published` only with a full
   `YYYY-MM-DD`, `url` list, `reference` list of footnote ids.
-- Drop any frontmatter field that isn't part of the target type's template.
+- Drop any frontmatter field that the field-order rule in `references/templates.md` doesn't keep.
 - Never write a bare `[[Text: With A Colon]]` wikilink — a colon inside double brackets is
   invalid syntax and prettier will silently mangle it (drops everything after the colon).
   See "Wikilinks with a colon in the display text" in `references/templates.md` for the fix
@@ -172,7 +175,7 @@ guessing an install location.
 
 ### 6. Move to destination
 
-Look up the destination folder for the resolved type in `references/templates.md`. Check for
+Look up the destination folder for the resolved category in `references/templates.md`. Check for
 a name collision before moving — never overwrite:
 
 ```bash
@@ -202,7 +205,7 @@ notes for wikilinks that don't resolve to anything yet — leave those as ordina
 Before writing the end-of-batch report, spot-check the batch's own output, not just the
 plan:
 
-- Every moved `type: Quote` file has a non-empty `author` field (see step 3b). An empty
+- Every moved Quote (`categories: [[Quotes]]`) has a non-empty `author` field (see step 3b). An empty
   `author` on a Quote is a processing bug, not an acceptable outcome — go back and fix it
   rather than reporting the batch done.
 - No `[[...]]` in any touched file contains a bare colon (see the wikilink-colon rule in
@@ -222,14 +225,14 @@ processing. When a note can't be safely and confidently processed:
 3. Record it (with a short reason) for the end-of-batch report.
 4. Continue to the next note.
 
-Mark `❓` when: type can't be confidently determined; a footnote doesn't match the expected
+Mark `❓` when: the category can't be confidently determined, or has no template in `Templates/`; a footnote doesn't match the expected
 pattern closely enough to extract cleanly; the destination already has a same-named file
 (collision); author/source can't be cleanly separated from the footnote; the note is an
 index/MOC/link-hub rather than real content (see `references/type-detection.md`).
 
 Do **not** mark `❓` just because a note is missing optional data — publication, position, or
 published date being absent is normal; proceed anyway. A note that's already well-formed
-(right type, right field order, no footnote) still gets prettier-run and moved — reprocessing
+(right category, right field order, no footnote) still gets prettier-run and moved — reprocessing
 it is idempotent and expected.
 
 Only interrupt the whole batch to ask the user (not per-note) if a batch-level precondition
@@ -241,7 +244,7 @@ and say so), or the `prettier` binary is unavailable.
 After the batch finishes (or after a `--dry-run` pass), report:
 
 - Selected / processed / `❓`-skipped / collision counts.
-- Per-type move counts, e.g. `Quote → References/: 6`, `Note → Notes/: 12`.
+- Per-category move counts, e.g. `Quote → References/: 6`, `Note → Notes/: 12`.
 - List of moved files: `<name>.md → <destination-folder>/`.
 - List of `❓`-skipped files with a one-line reason each.
 - How many notes remain in `pages/` afterward.

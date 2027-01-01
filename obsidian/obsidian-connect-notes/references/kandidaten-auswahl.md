@@ -12,7 +12,7 @@ so there's no reason to reach for grep at all.
 ## Scope
 
 `--scope wide` (default): `Notes/` (including former projects and areas),
-and the Person notes (`type: Person`) in `References/`. Literature notes are in `Notes/`.
+and the people notes (`categories: [[People]]`) in `References/`. Literature notes are in `Notes/`.
 
 `--scope core`: `Notes/` only.
 
@@ -23,13 +23,13 @@ and the Person notes (`type: Person`) in `References/`. Literature notes are in 
 | `pages/` | owned by `obsidian-process-pages` — two skills must never contend for one folder |
 | `Daily/` | journal entries; categorising a diary entry is noise, and it's owned by the daily/weekly skills |
 | `Meta/`, `Templates/`, tag `archived` | system files / frozen (archived notes live flat in `Notes/` since restructure 2027 Step 12) |
-| quotes in `References/` (`type: Quote`) | excluded unless `--include-quotes`: quotes already carry `Zitat`, and their topical home is arguably their source note; including ~2,000 of them by default would swamp every category count |
+| quotes in `References/` (`categories: [[Quotes]]`) | excluded unless `--include-quotes`: quotes already carry `Zitat`, and their topical home is arguably their source note; including ~2,000 of them by default would swamp every category count |
 | `Clippings/` | raw web captures, not the user's own thinking |
 | tag `🔒` | **hard exclude, no override flag, ever** — private content must never be sent to a remote model |
 | tag `❓` | `obsidian-process-pages`'s triage marker — respect it, don't reprocess |
 | tag `MOC` or `Übersicht` | these are Maps of Content; `--mode moc` owns them, even the ones living outside the folder |
 | tag `🔗` | already processed by this skill |
-| `type: Daily Note` / `Quote` / `Outline` | belt-and-braces on top of the folder exclusions |
+| `categories: [[Journal]]` or `[[Quotes]]` (Quotes only without `--include-quotes`), tag `daily`/`weekly`/`monthly`/`yearly`, `status: [[Outline]]` | belt-and-braces on top of the folder exclusions (journal and periodic notes live in `Daily/`, a few quotes live in `Notes/`); outlines are post drafts, not notes to categorise |
 | unparseable frontmatter (invalid YAML, or no frontmatter at all) | report as skipped, never attempt to "fix" it — that's a job for a human or for `obsidian-process-pages`, not for silent repair here |
 | duplicated basenames | excluded only as *link targets* (see below) — `[[Title]]` resolution is undefined when two files share a basename; the note can still be a subject of the batch |
 
@@ -39,11 +39,18 @@ and the Person notes (`type: Person`) in `References/`. Literature notes are in 
 import os, re, random, sys, json, yaml
 
 SCOPE_WIDE = ("Notes", "References")
-# References/ is flat (restructure 2027 Step 9): only these types count as in scope there
-REF_TYPES = {"Person"}
+# References/ is flat (restructure 2027 Step 9): only these categories count as in scope there
+REF_CATS = {"People"}
 SCOPE_CORE = ("Notes",)
 BLOCK_TAGS = {"🔒", "❓", "🔗", "MOC", "Übersicht", "archived"}
-BLOCK_TYPES = {"Daily Note", "Quote", "Outline"}
+BLOCK_CATS = {"Journal", "Quotes"}
+PERIODIC_TAGS = {"daily", "weekly", "monthly", "yearly"}
+
+def links(v):
+    # "[[People]]" or a list of them -> {"People"}; `type` is only a sub-kind since Step 17
+    if v is None: return set()
+    if not isinstance(v, list): v = [v]
+    return {str(x).strip().removeprefix("[[").removesuffix("]]") for x in v if x is not None}
 
 def eligible(path):
     try:
@@ -61,11 +68,14 @@ def eligible(path):
         return "yaml-fehler"
     if d is not None and not isinstance(d, dict): return "yaml-keine-map"
     d = d or {}
-    if path.startswith("References/") and str(d.get("type", "")) not in REF_TYPES: return "typ"
+    cats = links(d.get("categories"))
+    if path.startswith("References/") and not cats & REF_CATS: return "kategorie"
     tags = d.get("tags") or []
     if isinstance(tags, str): tags = [tags]
-    if BLOCK_TAGS & {str(x) for x in tags}: return "marker-tag"
-    if str(d.get("type", "")) in BLOCK_TYPES: return "typ"
+    tags = {str(x) for x in tags}
+    if BLOCK_TAGS & tags: return "marker-tag"
+    if cats & BLOCK_CATS or tags & PERIODIC_TAGS: return "kategorie"
+    if "Outline" in links(d.get("status")): return "outline"
     return None            # eligible
 
 def has_gaps(path):
@@ -77,7 +87,7 @@ def has_gaps(path):
 scope = SCOPE_WIDE if len(sys.argv) < 4 or sys.argv[3] != "core" else SCOPE_CORE
 include_quotes = "--include-quotes" in sys.argv
 if include_quotes:
-    REF_TYPES.add("Quote")
+    REF_CATS.add("Quotes"); BLOCK_CATS.discard("Quotes")
 
 pool, skipped = [], {}
 for root, dirs, fs in os.walk("."):

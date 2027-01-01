@@ -14,7 +14,6 @@ MOC a backlink to the registry for free.
 
 ```yaml
 ---
-type: Note
 created: <YYYY-MM-DD>
 updated: <YYYY-MM-DDTHH:MM>
 aliases:
